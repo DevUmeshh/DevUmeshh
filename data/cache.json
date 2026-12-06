@@ -1458,13 +1458,13 @@
   ],
   [
    "2026-12-06",
-   1
+   2
   ]
  ],
  "langs": {
   "unit": "share of public repositories",
   "items": {
-   "Python": 2,
+   "Python": 3,
    "TypeScript": 1,
    "C++": 1,
    "HTML": 2,

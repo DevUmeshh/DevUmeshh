@@ -14,7 +14,7 @@
 <g clip-path="url(#r)">
 <rect width="830" height="140" fill="url(#bg)"/>
 <rect width="830" height="140" fill="url(#grid)" opacity=".5"/>
-<line x1="40" y1="34" x2="790" y2="34" stroke="url(#fg)"/><text class="serif" x="415" y="84" text-anchor="middle" font-size="30" font-style="italic" fill="#EAF0FF">Clean code, curious mind, and always building.</text><text class="mono" x="415" y="116" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#8D99C2">HAND-DRAWN SVG · REFRESHED DAILY BY GITHUB ACTIONS · LAST SYNC 06 DEC 2026</text>
+<line x1="40" y1="34" x2="790" y2="34" stroke="url(#fg)"/><text class="serif" x="415" y="84" text-anchor="middle" font-size="30" font-style="italic" fill="#EAF0FF">Clean code, curious mind, and always building.</text><text class="mono" x="415" y="116" text-anchor="middle" font-size="12" letter-spacing="1.6" fill="#8D99C2">GENERATED SVG · REFRESHED DAILY BY GITHUB ACTIONS · LAST SYNC 06 DEC 2026</text>
 </g>
 <rect x=".5" y=".5" width="829" height="139" rx="20" fill="none" stroke="#2A3A70"/>
 </svg>

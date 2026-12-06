@@ -13,10 +13,7 @@
 
 <br/><br/>
 
-Final-year **B.E. in AI &amp; Data Science** at JIT Nashik (SPPU, 2027). I turn half-formed ideas into things that run in production:
-AWS cloud &amp; DevOps, full-stack apps, and DSA in C++.
-
-<sub>Contributing to <b>GDG Nashik</b> through design and team collaboration · Certified in <b>Cloud Computing with AWS</b> and <b>Data Structures in C++</b></sub>
+<img src="assets/about.svg" width="100%" alt="About Umesh Jadhav"/>
 
 <br/><br/>
 
@@ -26,12 +23,12 @@ AWS cloud &amp; DevOps, full-stack apps, and DSA in C++.
 
 <img src="assets/projects.svg" width="100%" alt="Selected projects: JalRakshya, RCAgen, IaC Sentinel"/>
 
-<sub>
+
 <a href="https://jal-rakshya.vercel.app/">JalRakshya · live</a> &nbsp;·&nbsp;
 <a href="https://github.com/DevUmeshh/jal-rakshya">JalRakshya · code</a> &nbsp;·&nbsp;
 <a href="https://github.com/DevUmeshh/IaC-Sentinal">IaC Sentinel · code</a> &nbsp;·&nbsp;
 <a href="https://umeshportfolio-theta.vercel.app/#work">RCAgen · case study</a>
-</sub>
+
 
 <br/><br/>
 
@@ -53,16 +50,16 @@ AWS cloud &amp; DevOps, full-stack apps, and DSA in C++.
 
 <img src="assets/leetcode.svg" width="100%" alt="LeetCode progress"/>
 
-<sub>Also solving on <a href="https://www.hackerrank.com/profile/umeshjadhav09">HackerRank</a></sub>
+Also solving on <a href="https://www.hackerrank.com/profile/umeshjadhav09">HackerRank</a>
 
 <br/><br/>
 
-<sub><b>More on GitHub →</b>
+<b>More on GitHub →</b>
 <a href="https://github.com/DevUmeshh/VyapparIQ"><code>VyapparIQ</code></a> ·
 <a href="https://github.com/DevUmeshh/Audit_Uncle"><code>Audit_Uncle</code></a> ·
 <a href="https://github.com/DevUmeshh/data-structures-cpp"><code>data-structures-cpp</code></a> ·
 <a href="https://github.com/DevUmeshh/devops-frontend-learning"><code>devops-frontend-learning</code></a> ·
-<a href="https://github.com/DevUmeshh/umesh.portfolio"><code>umesh.portfolio</code></a></sub>
+<a href="https://github.com/DevUmeshh/umesh.portfolio"><code>umesh.portfolio</code></a>
 
 <br/><br/>
 

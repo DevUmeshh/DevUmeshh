@@ -177,14 +177,14 @@ def frame(w, h, body, title, css="", defs=""):
 
 
 def head(num, section, title, italic, right=""):
-    r = (f'<text class="mono" x="790" y="50" text-anchor="end" font-size="11" letter-spacing="1.8" fill="{MUTED}">{esc(right)}</text>'
+    r = (f'<text class="mono" x="790" y="50" text-anchor="end" font-size="12.5" letter-spacing="1.8" fill="{MUTED}">{esc(right)}</text>'
          if right else "")
-    return (f'<text class="mono" x="40" y="50" font-size="11" letter-spacing="2.6" fill="{AMBER}">{num} / {section}</text>'
+    return (f'<text class="mono" x="40" y="50" font-size="12.5" letter-spacing="2.6" fill="{AMBER}">{num} / {section}</text>'
             f'<text class="serif" x="40" y="90" font-size="33" fill="{TEXT}">{esc(title)} '
             f'<tspan font-style="italic" fill="{MINT}">{esc(italic)}</tspan></text>{r}')
 
 
-def chips(items, x, y, maxw, color, fs=12, h=26, cw=7.2, pad=30):
+def chips(items, x, y, maxw, color, fs=13.5, h=28, cw=7.2, pad=30):
     out, cx, cy = [], x, y
     for t in items:
         w = len(t) * cw * fs / 12 + pad * fs / 12
@@ -214,7 +214,7 @@ def hero():
     d.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="16" fill="#0A1130" fill-opacity=".85" stroke="{LINE2}"/>')
     for i, c in enumerate((CORAL, AMBER, MINT)):
         d.append(f'<circle cx="{px + 22 + i*16}" cy="{py + 24}" r="4.5" fill="{c}"/>')
-    d.append(f'<text class="mono" x="{px + pw - 18}" y="{py + 28}" text-anchor="end" font-size="10.5" letter-spacing="1.4" fill="{MUTED}">request.flow</text>')
+    d.append(f'<text class="mono" x="{px + pw - 18}" y="{py + 28}" text-anchor="end" font-size="12" letter-spacing="1.4" fill="{MUTED}">request.flow</text>')
     d.append(f'<line x1="{px}" y1="{py + 44}" x2="{px + pw}" y2="{py + 44}" stroke="{LINE}"/>')
     d.append(f'<line x1="{cx}" y1="{ytop}" x2="{cx}" y2="{ybot}" stroke="{LINE2}" stroke-width="2"/>')
     d.append(f'<line class="flow" x1="{cx}" y1="{ytop}" x2="{cx}" y2="{ybot}" stroke="{MINT}" stroke-width="2" stroke-dasharray="3 9"/>')
@@ -222,28 +222,52 @@ def hero():
     for i, (n, l) in enumerate(nodes):
         y = y0 + gap * i
         d.append(f'<rect class="node" style="animation-delay:{i*1.125}s" x="{nx}" y="{y}" width="{nw}" height="{nh}" rx="9" fill="#0C1636" stroke="{LINE2}"/>'
-                 f'<text class="mono" x="{cx}" y="{y + 19.5}" text-anchor="middle" font-size="12.5" fill="{TEXT}">{n}</text>'
-                 f'<text class="mono" x="{nx + nw + 12}" y="{y + 19}" font-size="10" letter-spacing="1.4" fill="{MUTED}">{l}</text>')
-    d.append(f'<text class="mono" x="{px + 22}" y="{py + ph - 14}" font-size="10" letter-spacing="1" fill="{MUTED}">RCAgen · serverless RCA on AWS</text>')
+                 f'<text class="mono" x="{cx}" y="{y + 19.5}" text-anchor="middle" font-size="14" fill="{TEXT}">{n}</text>'
+                 f'<text class="mono" x="{nx + nw + 12}" y="{y + 19}" font-size="12" letter-spacing="1.4" fill="{MUTED}">{l}</text>')
+    d.append(f'<text class="mono" x="{px + 22}" y="{py + ph - 14}" font-size="12" fill="{MUTED}">RCAgen · serverless on AWS</text>')
     css = f"""
 .flow{{animation:dash 1.2s linear infinite}} @keyframes dash{{to{{stroke-dashoffset:-24}}}}
 .node{{animation:glow 4.5s ease-in-out infinite}}
 @keyframes glow{{0%{{stroke:{MINT};fill:#0F2A3C}}14%,100%{{stroke:{LINE2};fill:#0C1636}}}}
 """
-    chip_w = 440
+    chip_w = 430
     body = f"""
 <circle class="pulse" cx="44" cy="46" r="4" fill="{MINT}"/>
-<text class="mono" x="58" y="50" font-size="11" letter-spacing="2.4" fill="{MUTED}">FINAL-YEAR · AI &amp; DATA SCIENCE · JIT NASHIK · 2027</text>
+<text class="mono" x="58" y="50" font-size="12.5" letter-spacing="2.4" fill="{MUTED}">FINAL-YEAR · AI &amp; DS · JIT NASHIK · 2027</text>
 <text class="serif" x="36" y="144" font-size="88" fill="{TEXT}" letter-spacing="-2">Umesh</text>
 <text class="serif" x="36" y="228" font-size="88" font-style="italic" fill="{AMBER}" letter-spacing="-2">Jadhav</text>
 <text class="sans" x="40" y="266" font-size="19" fill="{TEXT}">Cloud-native software engineer.</text>
-<text class="mono" x="40" y="290" font-size="12" letter-spacing="1" fill="{MUTED}">AWS · DevOps · Full-stack · DSA in C++</text>
+<text class="mono" x="40" y="290" font-size="13.5" letter-spacing="1" fill="{MUTED}">AWS · DevOps · Full-stack · DSA in C++</text>
 <rect x="40" y="302" width="{chip_w}" height="28" rx="14" fill="#0B1330" stroke="{AMBER}" stroke-opacity=".5"/>
 <circle class="pulse" cx="58" cy="316" r="4" fill="{AMBER}"/>
-<text class="mono" x="72" y="320" font-size="11" letter-spacing="1.4" fill="{AMBER}">OPEN TO SDE &amp; CLOUD INTERNSHIPS · FULL-TIME ROLES</text>
+<text class="mono" x="72" y="320" font-size="12.5" letter-spacing="1.4" fill="{AMBER}">OPEN TO SDE &amp; CLOUD · INTERN &amp; FULL-TIME</text>
 {''.join(d)}"""
     write("hero.svg", frame(W, H, body, "Umesh Jadhav, cloud-native software engineer", css))
 
+
+
+# ───────────────────────── 00 about ─────────────────────────
+def about():
+    W, H = 830, 362
+    px, py, pw = 478, 34, 312
+    rows = [("LOCATION", "Nashik, India"), ("EDUCATION", "B.E. AI & DS · 2027"), ("FOCUS", "AWS · DevOps · DSA"),
+            ("COMMUNITY", "GDG Nashik"), ("CERTIFIED", "AWS Cloud · DSA C++"), ("LANGUAGES", "EN · HI · MR")]
+    d = [f'<rect x="{px}" y="{py}" width="{pw}" height="{H - 68}" rx="16" fill="#0A1130" fill-opacity=".85" stroke="{LINE2}"/>',
+         f'<text class="mono" x="{px+22}" y="{py+34}" font-size="12" letter-spacing="1.6" fill="{MUTED}">profile.json</text>',
+         f'<line x1="{px}" y1="{py+52}" x2="{px+pw}" y2="{py+52}" stroke="{LINE}"/>']
+    for i, (k, v) in enumerate(rows):
+        y = py + 90 + i * 36
+        d.append(f'<circle cx="{px+26}" cy="{y-5}" r="3" fill="{[MINT, AMBER, SKY, VIOLET, CORAL, MINT][i]}"/>'
+                 f'<text class="mono" x="{px+40}" y="{y}" font-size="11.5" letter-spacing="1.4" fill="{MUTED}">{k}</text>'
+                 f'<text class="mono" x="{px+148}" y="{y}" font-size="13" fill="{TEXT}">{esc(v)}</text>')
+    left = (f'<text class="mono" x="40" y="50" font-size="12.5" letter-spacing="2.6" fill="{AMBER}">00 / ABOUT</text>'
+            f'<text class="serif" x="40" y="126" font-size="33" fill="{TEXT}">I turn half-formed ideas</text>'
+            f'<text class="serif" x="40" y="168" font-size="33" fill="{TEXT}">into things that</text>'
+            f'<text class="serif" x="40" y="210" font-size="33" font-style="italic" fill="{MINT}">run in production.</text>')
+    para = ["Final-year B.E. student in AI & Data Science", "(SPPU). I build on AWS, automate with Linux", "and CI/CD, ship full-stack apps, and sharpen", "problem solving with DSA in C++."]
+    for i, ln in enumerate(para):
+        left += f'<text class="sans" x="40" y="{250 + i*22}" font-size="14.5" fill="{MUTED}">{esc(ln)}</text>'
+    write("about.svg", frame(W, H, left + "".join(d), "About Umesh Jadhav"))
 
 # ───────────────────────── 01 stack ─────────────────────────
 def stack():
@@ -257,8 +281,8 @@ def stack():
     y, parts = 128, []
     for num, label, col, items in rows:
         c, bottom = chips(items, 250, y, 540, col)
-        parts.append(f'<text class="mono" x="40" y="{y + 18}" font-size="11" letter-spacing="2" fill="{col}">{num}</text>'
-                     f'<text class="mono" x="68" y="{y + 18}" font-size="11" letter-spacing="2" fill="{MUTED}">{esc(label)}</text>{c}')
+        parts.append(f'<text class="mono" x="40" y="{y + 18}" font-size="12.5" letter-spacing="2" fill="{col}">{num}</text>'
+                     f'<text class="mono" x="68" y="{y + 18}" font-size="12.5" letter-spacing="2" fill="{MUTED}">{esc(label)}</text>{c}')
         y = bottom + 18
         if num != rows[-1][0]:
             parts.append(f'<line x1="40" y1="{y - 9}" x2="790" y2="{y - 9}" stroke="{LINE}"/>')
@@ -287,22 +311,22 @@ def projects():
     for i, (num, tag, name, sub, desc, stk, col) in enumerate(PROJECTS):
         x = 40 + i * (cw + gapx)
         y = top + 24
-        t = [f'<text class="mono" x="{x+18}" y="{y}" font-size="10" letter-spacing="1.6" fill="{col}">{num} · {tag}</text>']
+        t = [f'<text class="mono" x="{x+18}" y="{y}" font-size="12" letter-spacing="1.6" fill="{col}">{num} · {tag}</text>']
         y += 44
         t.append(f'<text class="serif" x="{x+18}" y="{y}" font-size="30" fill="{TEXT}">{esc(name)}</text>')
         y += 26
-        for ln in textwrap.wrap(sub, 27):
-            t.append(f'<text class="sans" x="{x+18}" y="{y}" font-size="13.5" font-weight="600" fill="{TEXT}">{esc(ln)}</text>')
-            y += 18
+        for ln in textwrap.wrap(sub, 24):
+            t.append(f'<text class="sans" x="{x+18}" y="{y}" font-size="15" font-weight="600" fill="{TEXT}">{esc(ln)}</text>')
+            y += 20
         y += 6
-        for ln in textwrap.wrap(desc, 33):
-            t.append(f'<text class="sans" x="{x+18}" y="{y}" font-size="12.5" fill="{MUTED}">{esc(ln)}</text>')
+        for ln in textwrap.wrap(desc, 29):
+            t.append(f'<text class="sans" x="{x+18}" y="{y}" font-size="14" fill="{MUTED}">{esc(ln)}</text>')
             y += 18
         cards.append((x, col, t, y + 6, stk))
         maxb = max(maxb, y + 6)
     out, bottom = [], 0
     for x, col, t, _, stk in cards:
-        c, b = chips(stk, x + 18, maxb, cw - 30, col, fs=10.5, h=22, cw=7.2, pad=26)
+        c, b = chips(stk, x + 18, maxb, cw - 30, col, fs=12, h=24, cw=7.2, pad=26)
         bottom = max(bottom, b)
         out.append((x, col, t, c))
     H = bottom + 40
@@ -320,8 +344,8 @@ def journey():
         ("AUG–OCT 2025", ["AWS DevOps", "Engineer"], "Sumago Infotech", MINT),
         ("JAN–FEB 2026", ["DevOps (AWS)", "Intern"], "Arrow Technologies", MINT),
         ("MAR 2026 →", ["RCAgen +", "JalRakshya"], "Bedrock · React", AMBER),
-        ("2026", ["TE Topper"], "CGPA 9.86 · AY25–26", AMBER),
-        ("2027", ["Graduation"], "B.E. AI & Data Science", VIOLET),
+        ("2026", ["TE Topper"], "CGPA 9.86 · 3rd year", AMBER),
+        ("2027", ["Graduation"], "AI & Data Science", VIOLET),
     ]
     axis, x0, step = 236, 84, 132
     xs = [x0 + i * step for i in range(len(items))]
@@ -335,14 +359,14 @@ def journey():
         stem = (axis - 40, axis) if up else (axis, axis + 40)
         d.append(f'<line x1="{x}" y1="{stem[0]}" x2="{x}" y2="{stem[1]}" stroke="{LINE2}"/>')
         d.append(f'<circle cx="{x}" cy="{axis}" r="7" fill="#080C1A" stroke="{col}" stroke-width="2.5"/>')
-        d.append(f'<text class="mono" x="{x}" y="{top + 12}" text-anchor="middle" font-size="10.5" letter-spacing="1.4" fill="{col}">{esc(date)}</text>')
+        d.append(f'<text class="mono" x="{x}" y="{top + 12}" text-anchor="middle" font-size="12" letter-spacing="1.4" fill="{col}">{esc(date)}</text>')
         ty = top + 36
         for ln in title:
-            d.append(f'<text class="serif" x="{x}" y="{ty}" text-anchor="middle" font-size="17" fill="{TEXT}">{esc(ln)}</text>')
+            d.append(f'<text class="serif" x="{x}" y="{ty}" text-anchor="middle" font-size="18" fill="{TEXT}">{esc(ln)}</text>')
             ty += 21
-        d.append(f'<text class="mono" x="{x}" y="{ty - 3}" text-anchor="middle" font-size="10" fill="{MUTED}">{esc(sub)}</text>')
+        d.append(f'<text class="mono" x="{x}" y="{ty - 3}" text-anchor="middle" font-size="12" fill="{MUTED}">{esc(sub)}</text>')
     d.append(f'<rect x="{nowx-23}" y="{axis-30}" width="46" height="18" rx="9" fill="{AMBER}"/>'
-             f'<text class="mono" x="{nowx}" y="{axis-17.5}" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.5" fill="#1A1203">NOW</text>'
+             f'<text class="mono" x="{nowx}" y="{axis-17.5}" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="#1A1203">NOW</text>'
              f'<circle class="pulse" cx="{nowx}" cy="{axis}" r="5" fill="{AMBER}"/>')
     css = ".prog{animation:draw 2.6s ease-out .3s forwards} @keyframes draw{to{stroke-dashoffset:0}}"
     body = head("03", "JOURNEY", "The path,", "so far", "EDUCATION · EXPERIENCE · BUILDS") + "".join(d)
@@ -377,16 +401,16 @@ def contributions(days):
         cells.append(f'<rect class="c" style="animation-delay:{col*18}ms" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.6" fill="{fill}"{extra}><title>{c} on {ds}</title></rect>')
         if d.day <= 7 and row == 0 and d.month not in seen:
             seen.add(d.month)
-            months.append(f'<text class="mono" x="{x}" y="{oy-10}" font-size="10" fill="{MUTED}">{d.strftime("%b").upper()}</text>')
+            months.append(f'<text class="mono" x="{x}" y="{oy-10}" font-size="12" fill="{MUTED}">{d.strftime("%b").upper()}</text>')
     for r, n in ((1, "MON"), (3, "WED"), (5, "FRI")):
-        months.append(f'<text class="mono" x="{ox-8}" y="{oy + r*step + 9}" text-anchor="end" font-size="8.5" fill="{MUTED}">{n}</text>')
+        months.append(f'<text class="mono" x="{ox-8}" y="{oy + r*step + 9}" text-anchor="end" font-size="10.5" fill="{MUTED}">{n}</text>')
     ly = oy + 7 * step + 22
-    legend = f'<text class="mono" x="40" y="{ly+9}" font-size="10" letter-spacing="1" fill="{MUTED}">LESS</text>'
+    legend = f'<text class="mono" x="40" y="{ly+9}" font-size="12" letter-spacing="1" fill="{MUTED}">LESS</text>'
     for i, c in enumerate(HEAT):
         legend += f'<rect x="{80 + i*16}" y="{ly}" width="11" height="11" rx="2.6" fill="{c}"/>'
-    legend += (f'<text class="mono" x="{80 + 5*16 + 6}" y="{ly+9}" font-size="10" letter-spacing="1" fill="{MUTED}">MORE</text>'
+    legend += (f'<text class="mono" x="{80 + 5*16 + 6}" y="{ly+9}" font-size="12" letter-spacing="1" fill="{MUTED}">MORE</text>'
                f'<rect x="{80 + 5*16 + 56}" y="{ly}" width="11" height="11" rx="2.6" fill="none" stroke="{AMBER}" stroke-width="1.6"/>'
-               f'<text class="mono" x="{80 + 5*16 + 74}" y="{ly+9}" font-size="10" letter-spacing="1" fill="{MUTED}">BUSIEST DAY · {best[1]}</text>')
+               f'<text class="mono" x="{80 + 5*16 + 74}" y="{ly+9}" font-size="12" letter-spacing="1" fill="{MUTED}">BUSIEST DAY · {best[1]}</text>')
     H = ly + 40
     css = ".c{animation:fi .5s ease-out both} @keyframes fi{from{opacity:0}to{opacity:1}}"
     body = head("04", "CONTRIBUTIONS", "Commits,", "in flight", f"REFRESHED DAILY · {SYNC}") + "".join(months) + "".join(cells) + legend
@@ -428,21 +452,21 @@ def activity(days):
         x = 44 + i * 40
         hot = v == max(vals) and v > 0
         bars.append(f'<rect class="b" style="animation-delay:{i*60}ms" x="{x}" y="{302-h:.1f}" width="26" height="{h:.1f}" rx="5" fill="{AMBER if hot else "#1F7F78"}"/>'
-                    f'<text class="mono" x="{x+13}" y="320" text-anchor="middle" font-size="9.5" fill="{MUTED}">{dt.date(k[0], k[1], 1).strftime("%b").upper()}</text>')
+                    f'<text class="mono" x="{x+13}" y="320" text-anchor="middle" font-size="11.5" fill="{MUTED}">{dt.date(k[0], k[1], 1).strftime("%b").upper()}</text>')
         if hot:
-            bars.append(f'<text class="mono" x="{x+13}" y="{302-h-8:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="{AMBER}">{v}</text>')
+            bars.append(f'<text class="mono" x="{x+13}" y="{302-h-8:.1f}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{AMBER}">{v}</text>')
 
     def metric(y, big, label):
-        return (f'<line x1="590" y1="{y-42}" x2="790" y2="{y-42}" stroke="{LINE}"/>'
-                f'<text class="serif" x="590" y="{y}" font-size="38" fill="{TEXT}">{big}</text>'
-                f'<text class="mono" x="590" y="{y+20}" font-size="10" letter-spacing="1.2" fill="{MUTED}">{label}</text>')
-    m = (metric(158, f'{cur} <tspan font-style="italic" fill="{MINT}" font-size="26">{"day" if cur == 1 else "days"}</tspan>', f"CURRENT STREAK · LONGEST {longest}")
+        return (f'<line x1="570" y1="{y-42}" x2="790" y2="{y-42}" stroke="{LINE}"/>'
+                f'<text class="serif" x="570" y="{y}" font-size="38" fill="{TEXT}">{big}</text>'
+                f'<text class="mono" x="570" y="{y+20}" font-size="12" letter-spacing="1.2" fill="{MUTED}">{label}</text>')
+    m = (metric(158, f'{cur} <tspan font-style="italic" fill="{MINT}" font-size="26">{"day" if cur == 1 else "days"}</tspan>', f"STREAK · BEST {longest}")
          + metric(232, f'{active} <tspan fill="{MUTED}" font-size="26">/ {len(window)}</tspan>', "DAYS WITH A COMMIT")
          + metric(306, f'{best[1]} <tspan font-style="italic" fill="{AMBER}" font-size="26">in a day</tspan>', f"BEST DAY · {bdate}"))
     css = ".b{transform-box:fill-box;transform-origin:bottom;animation:gr .7s ease-out both} @keyframes gr{from{transform:scaleY(0)}to{transform:scaleY(1)}}"
     body = (head("05", "ACTIVITY", "Twelve months,", "in numbers", "LAST 365 DAYS")
             + f'<text class="serif" x="38" y="196" font-size="84" fill="{TEXT}" letter-spacing="-2">{total}</text>'
-            + f'<text class="mono" x="40" y="222" font-size="11" letter-spacing="1.6" fill="{MUTED}">CONTRIBUTIONS ON GITHUB</text>'
+            + f'<text class="mono" x="40" y="222" font-size="12.5" letter-spacing="1.6" fill="{MUTED}">CONTRIBUTIONS ON GITHUB</text>'
             + "".join(bars) + m)
     write("activity.svg", frame(830, 344, body, f"{total} contributions in the last 12 months", css))
 
@@ -457,7 +481,7 @@ def languages(info):
     h = head("06", "LANGUAGES", "Languages,", "by weight", (info or {}).get("unit", "").upper())
     items = sorted((info or {}).get("items", {}).items(), key=lambda x: -x[1])
     if not items:
-        write("languages.svg", frame(830, 210, h + f'<text class="mono" x="40" y="150" font-size="12" fill="{MUTED}">Awaiting first sync…</text>', "Languages"))
+        write("languages.svg", frame(830, 210, h + f'<text class="mono" x="40" y="150" font-size="13.5" fill="{MUTED}">Awaiting first sync…</text>', "Languages"))
         return
     top, rest = items[:7], sum(v for _, v in items[7:])
     if rest:
@@ -469,10 +493,10 @@ def languages(info):
         w = 750 * v / tot
         bar.append(f'<rect x="{x:.1f}" y="118" width="{max(w-2,2):.1f}" height="16" rx="4" fill="{col}"/>')
         x += w
-        lx, ly = 40 + (i % 4) * 190, 172 + (i // 4) * 28
+        lx, ly = 40 + (i % 4) * 192, 172 + (i // 4) * 28
         lg.append(f'<circle cx="{lx+5}" cy="{ly-4}" r="5" fill="{col}"/>'
-                  f'<text class="mono" x="{lx+18}" y="{ly}" font-size="12" fill="{TEXT}">{esc(n)}</text>'
-                  f'<text class="mono" x="{lx+18+len(n)*7.4+8:.0f}" y="{ly}" font-size="12" fill="{MUTED}">{100*v/tot:.1f}%</text>')
+                  f'<text class="mono" x="{lx+18}" y="{ly}" font-size="13.5" fill="{TEXT}">{esc(n)}</text>'
+                  f'<text class="mono" x="{lx+18+len(n)*8.1+8:.0f}" y="{ly}" font-size="13.5" fill="{MUTED}">{100*v/tot:.1f}%</text>')
     H = 172 + ((len(top) - 1) // 4) * 28 + 34
     write("languages.svg", frame(830, H, h + "".join(bar) + "".join(lg), "Language breakdown across public repositories"))
 
@@ -498,37 +522,37 @@ def leetcode(lc):
         for i, (k, col) in enumerate((("Easy", MINT), ("Medium", AMBER), ("Hard", CORAL))):
             y = 150 + i * 44
             frac = s.get(k, 0) / max(t.get(k, 1), 1)
-            rows.append(f'<text class="mono" x="300" y="{y}" font-size="11" letter-spacing="1.6" fill="{col}">{k.upper()}</text>'
+            rows.append(f'<text class="mono" x="300" y="{y}" font-size="12.5" letter-spacing="1.6" fill="{col}">{k.upper()}</text>'
                         f'<rect x="300" y="{y+10}" width="490" height="9" rx="4.5" fill="{LINE}"/>'
                         f'<rect x="300" y="{y+10}" width="{max(490*frac, 9 if s.get(k,0) else 0):.1f}" height="9" rx="4.5" fill="{col}"/>'
-                        f'<text class="mono" x="790" y="{y}" text-anchor="end" font-size="12" fill="{TEXT}">{s.get(k,0)} <tspan fill="{MUTED}">/ {t.get(k,0)}</tspan></text>')
+                        f'<text class="mono" x="790" y="{y}" text-anchor="end" font-size="13.5" fill="{TEXT}">{s.get(k,0)} <tspan fill="{MUTED}">/ {t.get(k,0)}</tspan></text>')
         items = [("GLOBAL RANK", f'#{lc["ranking"]:,}' if lc.get("ranking") else "—")]
         c = lc.get("contest")
         if c:
             items += [("CONTEST RATING", f'{c["rating"]:.0f}'), ("CONTESTS", str(c["attendedContestsCount"]))]
         for i, (k, v) in enumerate(items):
             foot.append(f'<text class="serif" x="{300 + i*165}" y="290" font-size="26" fill="{TEXT}">{v}</text>'
-                        f'<text class="mono" x="{300 + i*165}" y="308" font-size="9.5" letter-spacing="1.4" fill="{MUTED}">{k}</text>')
+                        f'<text class="mono" x="{300 + i*165}" y="308" font-size="11.5" letter-spacing="1.4" fill="{MUTED}">{k}</text>')
     else:
         big, sub = "—", "AWAITING SYNC"
         for i, (k, col) in enumerate((("EASY", MINT), ("MEDIUM", AMBER), ("HARD", CORAL))):
             y = 150 + i * 44
-            rows.append(f'<text class="mono" x="300" y="{y}" font-size="11" letter-spacing="1.6" fill="{col}">{k}</text>'
+            rows.append(f'<text class="mono" x="300" y="{y}" font-size="12.5" letter-spacing="1.6" fill="{col}">{k}</text>'
                         f'<rect x="300" y="{y+10}" width="490" height="9" rx="4.5" fill="{LINE}"/>')
-        foot.append(f'<text class="mono" x="300" y="296" font-size="11" fill="{MUTED}">Fills on the first workflow run · Actions → refresh-profile</text>')
+        foot.append(f'<text class="mono" x="300" y="296" font-size="12.5" fill="{MUTED}">Fills on the first workflow run · Actions → refresh-profile</text>')
     centre = (f'<text class="serif" x="{cx}" y="{cy+8}" text-anchor="middle" font-size="40" fill="{TEXT}">{big}</text>'
-              f'<text class="mono" x="{cx}" y="{cy+28}" text-anchor="middle" font-size="9.5" letter-spacing="1.8" fill="{MUTED}">{sub}</text>')
+              f'<text class="mono" x="{cx}" y="{cy+28}" text-anchor="middle" font-size="11.5" letter-spacing="1.8" fill="{MUTED}">{sub}</text>')
     write("leetcode.svg", frame(830, 330, h + "".join(ring) + centre + "".join(rows) + "".join(foot), "LeetCode progress"))
 
 
 # ───────────────────────── connect buttons ─────────────────────────
 BUTTONS = [
-    ("portfolio", "Portfolio", "↗", AMBER, 138),
-    ("linkedin", "LinkedIn", "in", SKY, 130),
-    ("github", "GitHub", "gh", TEXT, 118),
-    ("leetcode", "LeetCode", "lc", AMBER, 130),
-    ("hackerrank", "HackerRank", "hr", MINT, 148),
-    ("email", "Email", "@", CORAL, 106),
+    ("portfolio", "Portfolio", "↗", AMBER, 128),
+    ("linkedin", "LinkedIn", "in", SKY, 128),
+    ("github", "GitHub", "gh", TEXT, 128),
+    ("leetcode", "LeetCode", "lc", AMBER, 128),
+    ("hackerrank", "HackerRank", "hr", MINT, 128),
+    ("email", "Email", "@", CORAL, 128),
 ]
 
 
@@ -537,9 +561,9 @@ def buttons():
         svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="44" viewBox="0 0 {w} 44" role="img" aria-label="{label}">
 <style>.m{{font-family:{MONO}}}</style>
 <rect x=".5" y=".5" width="{w-1}" height="43" rx="12" fill="#0B1330" stroke="{LINE2}"/>
-<circle cx="24" cy="22" r="12.5" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".6"/>
-<text class="m" x="24" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="{col}">{esc(glyph)}</text>
-<text class="m" x="46" y="26.5" font-size="12.5" fill="{TEXT}">{label}</text>
+<circle cx="22" cy="22" r="11.5" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".6"/>
+<text class="m" x="22" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="{col}">{esc(glyph)}</text>
+<text class="m" x="42" y="27" font-size="13" fill="{TEXT}">{label}</text>
 </svg>"""
         write(f"btn-{key}.svg", svg)
 
@@ -548,13 +572,14 @@ def buttons():
 def footer():
     body = (f'<line x1="40" y1="34" x2="790" y2="34" stroke="url(#fg)"/>'
             f'<text class="serif" x="415" y="84" text-anchor="middle" font-size="30" font-style="italic" fill="{TEXT}">Clean code, curious mind, and always building.</text>'
-            f'<text class="mono" x="415" y="116" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="{MUTED}">HAND-DRAWN SVG · REFRESHED DAILY BY GITHUB ACTIONS · LAST SYNC {SYNC}</text>')
+            f'<text class="mono" x="415" y="116" text-anchor="middle" font-size="12" letter-spacing="1.6" fill="{MUTED}">GENERATED SVG · REFRESHED DAILY BY GITHUB ACTIONS · LAST SYNC {SYNC}</text>')
     defs = f'<linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="{MINT}" stop-opacity="0"/><stop offset=".5" stop-color="{AMBER}"/><stop offset="1" stop-color="{MINT}" stop-opacity="0"/></linearGradient>'
     write("footer.svg", frame(830, 140, body, "Footer", "", defs))
 
 
 if __name__ == "__main__":
     hero()
+    about()
     stack()
     projects()
     journey()
