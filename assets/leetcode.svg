@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="830" height="330" viewBox="0 0 830 330" role="img" aria-label="LeetCode progress">
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="432" viewBox="0 0 830 432" role="img" aria-label="LeetCode progress">
 <title>LeetCode progress</title>
 <defs>
-<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#1B2650" stroke-width="1"/></pattern>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1736"/><stop offset="1" stop-color="#080C1A"/></linearGradient>
-<clipPath id="r"><rect width="830" height="330" rx="20"/></clipPath>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C1226"/><stop offset="1" stop-color="#080B18"/></linearGradient>
+<radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(560 380)"><stop offset="0" stop-color="#5CF2C4" stop-opacity=".085"/><stop offset="1" stop-color="#5CF2C4" stop-opacity="0"/></radialGradient>
+<clipPath id="r"><rect width="830" height="432" rx="22"/></clipPath>
 
 </defs>
 <style>
 .serif{font-family:Georgia, 'Iowan Old Style', 'Times New Roman', serif} .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace} .sans{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}
-.pulse{animation:pl 2.2s ease-in-out infinite}
-@keyframes pl{0%,100%{opacity:1}50%{opacity:.25}}
+.pulse{animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.3}}
 </style>
 <g clip-path="url(#r)">
-<rect width="830" height="330" fill="url(#bg)"/>
-<rect width="830" height="330" fill="url(#grid)" opacity=".5"/>
-<text class="mono" x="40" y="50" font-size="12.5" letter-spacing="2.6" fill="#FFB74D">07 / PRACTICE</text><text class="serif" x="40" y="90" font-size="33" fill="#EAF0FF">Problem solving, <tspan font-style="italic" fill="#5CF2C4">on LeetCode</tspan></text><text class="mono" x="790" y="50" text-anchor="end" font-size="12.5" letter-spacing="1.8" fill="#8D99C2">@DevUmeshh</text><circle cx="140" cy="205" r="66" fill="none" stroke="#2A3A70" stroke-width="15"/><text class="serif" x="140" y="213" text-anchor="middle" font-size="40" fill="#EAF0FF">—</text><text class="mono" x="140" y="233" text-anchor="middle" font-size="11.5" letter-spacing="1.8" fill="#8D99C2">AWAITING SYNC</text><text class="mono" x="300" y="150" font-size="12.5" letter-spacing="1.6" fill="#5CF2C4">EASY</text><rect x="300" y="160" width="490" height="9" rx="4.5" fill="#1B2650"/><text class="mono" x="300" y="194" font-size="12.5" letter-spacing="1.6" fill="#FFB74D">MEDIUM</text><rect x="300" y="204" width="490" height="9" rx="4.5" fill="#1B2650"/><text class="mono" x="300" y="238" font-size="12.5" letter-spacing="1.6" fill="#FF7A7A">HARD</text><rect x="300" y="248" width="490" height="9" rx="4.5" fill="#1B2650"/><text class="mono" x="300" y="296" font-size="12.5" fill="#8D99C2">Fills on the first workflow run · Actions → refresh-profile</text>
+<rect width="830" height="432" fill="url(#bg)"/>
+<rect width="830" height="432" fill="url(#glow)"/>
+<text class="mono" x="48" y="66" font-size="13" letter-spacing="1.5" fill="#5CF2C4">06</text><text class="serif" x="86" y="68" font-size="30" fill="#EDF1FF">Problem solving, <tspan font-style="italic" fill="#FFB74D">on LeetCode</tspan></text><line x1="48" y1="96" x2="782" y2="96" stroke="#18213F"/><circle cx="128" cy="214" r="62" fill="none" stroke="#18213F" stroke-width="14"/><text class="serif" x="128" y="224" text-anchor="middle" font-size="42" fill="#EDF1FF">—</text><text class="mono" x="128" y="246" text-anchor="middle" font-size="11.5" letter-spacing="1.8" fill="#8590B5">SYNCING</text><text class="mono" x="290" y="160" font-size="12" letter-spacing="1.6" fill="#5CF2C4">EASY</text><rect x="290" y="172" width="492" height="8" rx="4" fill="#18213F"/><text class="mono" x="290" y="206" font-size="12" letter-spacing="1.6" fill="#FFB74D">MEDIUM</text><rect x="290" y="218" width="492" height="8" rx="4" fill="#18213F"/><text class="mono" x="290" y="252" font-size="12" letter-spacing="1.6" fill="#FF7A7A">HARD</text><rect x="290" y="264" width="492" height="8" rx="4" fill="#18213F"/><line x1="48" y1="306" x2="782" y2="306" stroke="#18213F"/><text class="serif" x="48.0" y="360" font-size="46" fill="#EDF1FF">—</text><text class="mono" x="48.0" y="386" font-size="12" letter-spacing="1.4" fill="#8590B5">GLOBAL RANK</text><text class="serif" x="231.5" y="360" font-size="46" fill="#EDF1FF">—</text><text class="mono" x="231.5" y="386" font-size="12" letter-spacing="1.4" fill="#8590B5">CONTEST RATING</text><text class="serif" x="415.0" y="360" font-size="46" fill="#EDF1FF">—</text><text class="mono" x="415.0" y="386" font-size="12" letter-spacing="1.4" fill="#8590B5">CONTESTS</text><text class="mono" x="782" y="386" text-anchor="end" font-size="12" letter-spacing="1.2" fill="#8590B5">@DevUmeshh</text>
 </g>
-<rect x=".5" y=".5" width="829" height="329" rx="20" fill="none" stroke="#2A3A70"/>
+<rect x=".5" y=".5" width="829" height="431" rx="22" fill="none" stroke="#232F59"/>
 </svg>
