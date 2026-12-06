@@ -1,0 +1,38 @@
+name: refresh-profile
+
+on:
+  schedule:
+    - cron: "30 1 * * *"      # every day, 07:00 IST
+  workflow_dispatch:           # manual "Run workflow" button
+  push:
+    branches: [main]
+    paths: ["scripts/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: DevUmeshh
+          LC_USER: DevUmeshh
+        run: python scripts/generate.py
+      - name: Commit changes
+        run: |
+          git config user.name  "profile-bot"
+          git config user.email "profile-bot@users.noreply.github.com"
+          git add assets data
+          git diff --cached --quiet || git commit -m "chore: refresh profile cards [skip ci]"
+          git push

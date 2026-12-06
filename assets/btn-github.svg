@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="44" viewBox="0 0 118 44" role="img" aria-label="GitHub">
+<style>.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}</style>
+<rect x=".5" y=".5" width="117" height="43" rx="12" fill="#0B1330" stroke="#2A3A70"/>
+<circle cx="24" cy="22" r="12.5" fill="#EAF0FF" fill-opacity=".14" stroke="#EAF0FF" stroke-opacity=".6"/>
+<text class="m" x="24" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#EAF0FF">gh</text>
+<text class="m" x="46" y="26.5" font-size="12.5" fill="#EAF0FF">GitHub</text>
+</svg>

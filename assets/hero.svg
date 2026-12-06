@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="350" viewBox="0 0 830 350" role="img" aria-label="Umesh Jadhav, cloud-native software engineer">
+<title>Umesh Jadhav, cloud-native software engineer</title>
+<defs>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#1B2650" stroke-width="1"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1736"/><stop offset="1" stop-color="#080C1A"/></linearGradient>
+<clipPath id="r"><rect width="830" height="350" rx="20"/></clipPath>
+
+</defs>
+<style>
+.serif{font-family:Georgia, 'Iowan Old Style', 'Times New Roman', serif} .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace} .sans{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}
+.pulse{animation:pl 2.2s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.25}}
+
+.flow{animation:dash 1.2s linear infinite} @keyframes dash{to{stroke-dashoffset:-24}}
+.node{animation:glow 4.5s ease-in-out infinite}
+@keyframes glow{0%{stroke:#5CF2C4;fill:#0F2A3C}14%,100%{stroke:#2A3A70;fill:#0C1636}}
+</style>
+<g clip-path="url(#r)">
+<rect width="830" height="350" fill="url(#bg)"/>
+<rect width="830" height="350" fill="url(#grid)" opacity=".5"/>
+
+<circle class="pulse" cx="44" cy="46" r="4" fill="#5CF2C4"/>
+<text class="mono" x="58" y="50" font-size="11" letter-spacing="2.4" fill="#8D99C2">FINAL-YEAR · AI &amp; DATA SCIENCE · JIT NASHIK · 2027</text>
+<text class="serif" x="36" y="144" font-size="88" fill="#EAF0FF" letter-spacing="-2">Umesh</text>
+<text class="serif" x="36" y="228" font-size="88" font-style="italic" fill="#FFB74D" letter-spacing="-2">Jadhav</text>
+<text class="sans" x="40" y="266" font-size="19" fill="#EAF0FF">Cloud-native software engineer.</text>
+<text class="mono" x="40" y="290" font-size="12" letter-spacing="1" fill="#8D99C2">AWS · DevOps · Full-stack · DSA in C++</text>
+<rect x="40" y="302" width="440" height="28" rx="14" fill="#0B1330" stroke="#FFB74D" stroke-opacity=".5"/>
+<circle class="pulse" cx="58" cy="316" r="4" fill="#FFB74D"/>
+<text class="mono" x="72" y="320" font-size="11" letter-spacing="1.4" fill="#FFB74D">OPEN TO SDE &amp; CLOUD INTERNSHIPS · FULL-TIME ROLES</text>
+<rect x="532" y="34" width="258" height="282" rx="16" fill="#0A1130" fill-opacity=".85" stroke="#2A3A70"/><circle cx="554" cy="58" r="4.5" fill="#FF7A7A"/><circle cx="570" cy="58" r="4.5" fill="#FFB74D"/><circle cx="586" cy="58" r="4.5" fill="#5CF2C4"/><text class="mono" x="772" y="62" text-anchor="end" font-size="10.5" letter-spacing="1.4" fill="#8D99C2">request.flow</text><line x1="532" y1="78" x2="790" y2="78" stroke="#1B2650"/><line x1="621.0" y1="111.0" x2="621.0" y2="271.0" stroke="#2A3A70" stroke-width="2"/><line class="flow" x1="621.0" y1="111.0" x2="621.0" y2="271.0" stroke="#5CF2C4" stroke-width="2" stroke-dasharray="3 9"/><circle r="5" fill="#FFB74D"><animateMotion dur="4.5s" repeatCount="indefinite" path="M621.0 111.0 L621.0 271.0"/></circle><rect class="node" style="animation-delay:0.0s" x="554" y="96" width="134" height="30" rx="9" fill="#0C1636" stroke="#2A3A70"/><text class="mono" x="621.0" y="115.5" text-anchor="middle" font-size="12.5" fill="#EAF0FF">CloudFront</text><text class="mono" x="700" y="115" font-size="10" letter-spacing="1.4" fill="#8D99C2">edge</text><rect class="node" style="animation-delay:1.125s" x="554" y="136" width="134" height="30" rx="9" fill="#0C1636" stroke="#2A3A70"/><text class="mono" x="621.0" y="155.5" text-anchor="middle" font-size="12.5" fill="#EAF0FF">API Gateway</text><text class="mono" x="700" y="155" font-size="10" letter-spacing="1.4" fill="#8D99C2">rest</text><rect class="node" style="animation-delay:2.25s" x="554" y="176" width="134" height="30" rx="9" fill="#0C1636" stroke="#2A3A70"/><text class="mono" x="621.0" y="195.5" text-anchor="middle" font-size="12.5" fill="#EAF0FF">Lambda</text><text class="mono" x="700" y="195" font-size="10" letter-spacing="1.4" fill="#8D99C2">compute</text><rect class="node" style="animation-delay:3.375s" x="554" y="216" width="134" height="30" rx="9" fill="#0C1636" stroke="#2A3A70"/><text class="mono" x="621.0" y="235.5" text-anchor="middle" font-size="12.5" fill="#EAF0FF">Bedrock</text><text class="mono" x="700" y="235" font-size="10" letter-spacing="1.4" fill="#8D99C2">gen-ai</text><rect class="node" style="animation-delay:4.5s" x="554" y="256" width="134" height="30" rx="9" fill="#0C1636" stroke="#2A3A70"/><text class="mono" x="621.0" y="275.5" text-anchor="middle" font-size="12.5" fill="#EAF0FF">DynamoDB</text><text class="mono" x="700" y="275" font-size="10" letter-spacing="1.4" fill="#8D99C2">store</text><text class="mono" x="554" y="302" font-size="10" letter-spacing="1" fill="#8D99C2">RCAgen · serverless RCA on AWS</text>
+</g>
+<rect x=".5" y=".5" width="829" height="349" rx="20" fill="none" stroke="#2A3A70"/>
+</svg>
