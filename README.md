@@ -21,7 +21,15 @@
 
 <br/>
 
+<img src="assets/loop.svg" width="100%" alt="The DevOps loop: plan, code, build, test, release, deploy, operate, monitor"/>
+
+<br/>
+
 <img src="assets/activity.svg" width="100%" alt="GitHub activity, last 12 months"/>
+
+<br/>
+
+<img src="assets/globe.svg" width="100%" alt="Rotating globe with a pin on Nashik, India"/>
 
 <br/>
 

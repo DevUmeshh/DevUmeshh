@@ -419,12 +419,58 @@ def activity(days, lc):
     write("activity.svg", frame(396, body, f"{total} contributions in the last 12 months", defs))
 
 
+
+# ───────────────────────── the loop ─────────────────────────
+def devops_loop():
+    import math
+    H, cx, cy, a, DUR = 420, W / 2, 232, 300, 14.0
+
+    def P(t):
+        d = 1 + math.sin(t) ** 2
+        return cx + a * math.cos(t) / d, cy + a * math.sin(t) * math.cos(t) / d
+
+    M = 480
+    pts = [P(2 * math.pi * i / M) for i in range(M + 1)]
+    cum = [0.0]
+    for i in range(1, len(pts)):
+        cum.append(cum[-1] + math.dist(pts[i], pts[i - 1]))
+    frac = lambda t: cum[min(M, int(round(t / (2 * math.pi) * M)))] / cum[-1]
+    d_path = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z"
+    pi = math.pi
+    stages = [("Plan", 5 * pi / 8), ("Code", 7 * pi / 8), ("Build", 9 * pi / 8), ("Test", 11 * pi / 8),
+              ("Release", 13 * pi / 8), ("Deploy", 15 * pi / 8), ("Operate", pi / 8), ("Monitor", 3 * pi / 8)]
+    col = lambda k: mix(A1, A2, k / 3.5) if k <= 3.5 else mix(A2, A3, (k - 3.5) / 3.5)
+    body = kicker("THE LOOP · HOW I THINK ABOUT DELIVERY", right="CI/CD · AUTOMATION")
+    body += (f'<text class="s" x="{cx-168}" y="{cy+26}" text-anchor="middle" font-size="76" font-weight="800" letter-spacing="2" fill="none" stroke="{DIM}" stroke-opacity=".55" stroke-width="1.2">DEV</text>'
+             f'<text class="s" x="{cx+168}" y="{cy+26}" text-anchor="middle" font-size="76" font-weight="800" letter-spacing="2" fill="none" stroke="{DIM}" stroke-opacity=".55" stroke-width="1.2">OPS</text>')
+    body += (f'<path d="{d_path}" fill="none" stroke="{EDGE}" stroke-width="5" stroke-linejoin="round"/>'
+             f'<path d="{d_path}" fill="none" stroke="url(#au)" stroke-opacity=".55" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1.4s" repeatCount="indefinite"/></path>')
+    for k, (name, t) in enumerate(stages):
+        x, y = P(t)
+        c = col(k)
+        f = frac(t)
+        # flow order index: Plan=1 ... Monitor=8
+        up = y < cy
+        ny, iy = (y - 20, y - 38) if up else (y + 32, y + 48)
+        body += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7.5" fill="{BG}" stroke="{c}" stroke-width="2"/>'
+                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7.5" fill="{c}" opacity="0"><animate attributeName="opacity" values="1;.35;0;0" keyTimes="0;.18;.5;1" dur="{DUR}s" begin="{f*DUR:.2f}s" repeatCount="indefinite"/></circle>'
+                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7.5" fill="none" stroke="{c}" stroke-width="1.6" opacity="0"><animate attributeName="r" values="7.5;26;26" keyTimes="0;.12;1" dur="{DUR}s" begin="{f*DUR:.2f}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" values=".9;0;0" keyTimes="0;.12;1" dur="{DUR}s" begin="{f*DUR:.2f}s" repeatCount="indefinite"/></circle>'
+                 f'<text class="m" x="{x:.1f}" y="{iy:.1f}" text-anchor="middle" font-size="11" letter-spacing="1.4" fill="{DIM}">0{k+1}</text>'
+                 f'<text class="s" x="{x:.1f}" y="{ny:.1f}" text-anchor="middle" font-size="15.5" font-weight="700" fill="{FG}">{name}</text>')
+    # comet
+    trail = "".join(f'<circle r="{max(5.2-i*.33,.8):.2f}" fill="{A2 if i % 2 else A1}" opacity="{.65*(1-i/16):.2f}"><animateMotion dur="{DUR}s" repeatCount="indefinite" path="{d_path}" begin="{-i*.075:.3f}s"/></circle>' for i in range(1, 16))
+    comet = (trail + f'<circle r="16" fill="#fff" opacity=".22" filter="url(#cb)"><animateMotion dur="{DUR}s" repeatCount="indefinite" path="{d_path}"/></circle>'
+             f'<circle r="5.5" fill="#fff"><animateMotion dur="{DUR}s" repeatCount="indefinite" path="{d_path}"/></circle>')
+    defs = '<filter id="cb" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>'
+    write("loop.svg", frame(H, body + comet, "The DevOps loop: plan, code, build, test, release, deploy, operate, monitor", defs))
+
+
 if __name__ == "__main__":
-    for f in ASSETS.glob("*.svg"):
-        f.unlink()
     hero()
     marquee()
     projects()
     journey()
+    devops_loop()
     if cache.get("calendar"):
         activity(cache["calendar"], cache.get("leetcode"))

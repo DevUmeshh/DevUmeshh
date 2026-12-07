@@ -9,3 +9,6 @@
 
 Everything else (sparkline and commit stats) already contains your real GitHub data.
 Edit text/colours only in `scripts/generate.py`, then push; the workflow redraws all cards.
+
+Note: `assets/globe.svg` is generated once by `scripts/make_globe.py` (needs `pip install global-land-mask`)
+and is committed as a static file, so the daily workflow never has to rebuild it.
