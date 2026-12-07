@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="234" viewBox="0 0 830 234" role="img" aria-label="Language breakdown across public repositories">
+<title>Language breakdown across public repositories</title>
+<defs>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#1B2650" stroke-width="1"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1736"/><stop offset="1" stop-color="#080C1A"/></linearGradient>
+<clipPath id="r"><rect width="830" height="234" rx="20"/></clipPath>
+
+</defs>
+<style>
+.serif{font-family:Georgia, 'Iowan Old Style', 'Times New Roman', serif} .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace} .sans{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}
+.pulse{animation:pl 2.2s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.25}}
+</style>
+<g clip-path="url(#r)">
+<rect width="830" height="234" fill="url(#bg)"/>
+<rect width="830" height="234" fill="url(#grid)" opacity=".5"/>
+<text class="mono" x="40" y="50" font-size="12.5" letter-spacing="2.6" fill="#FFB74D">06 / LANGUAGES</text><text class="serif" x="40" y="90" font-size="33" fill="#EAF0FF">Languages, <tspan font-style="italic" fill="#5CF2C4">by weight</tspan></text><text class="mono" x="790" y="50" text-anchor="end" font-size="12.5" letter-spacing="1.8" fill="#8D99C2">SHARE OF PUBLIC REPOSITORIES</text><rect x="40.0" y="118" width="279.2" height="16" rx="4" fill="#6AB7FF"/><rect x="321.2" y="118" width="185.5" height="16" rx="4" fill="#FF9A62"/><rect x="508.8" y="118" width="91.8" height="16" rx="4" fill="#4F8CFF"/><rect x="602.5" y="118" width="91.8" height="16" rx="4" fill="#FF7AA8"/><rect x="696.2" y="118" width="91.8" height="16" rx="4" fill="#B69CFF"/><circle cx="45" cy="168" r="5" fill="#6AB7FF"/><text class="mono" x="58" y="172" font-size="13.5" fill="#EAF0FF">Python</text><text class="mono" x="115" y="172" font-size="13.5" fill="#8D99C2">37.5%</text><circle cx="237" cy="168" r="5" fill="#FF9A62"/><text class="mono" x="250" y="172" font-size="13.5" fill="#EAF0FF">HTML</text><text class="mono" x="290" y="172" font-size="13.5" fill="#8D99C2">25.0%</text><circle cx="429" cy="168" r="5" fill="#4F8CFF"/><text class="mono" x="442" y="172" font-size="13.5" fill="#EAF0FF">TypeScript</text><text class="mono" x="531" y="172" font-size="13.5" fill="#8D99C2">12.5%</text><circle cx="621" cy="168" r="5" fill="#FF7AA8"/><text class="mono" x="634" y="172" font-size="13.5" fill="#EAF0FF">C++</text><text class="mono" x="666" y="172" font-size="13.5" fill="#8D99C2">12.5%</text><circle cx="45" cy="196" r="5" fill="#B69CFF"/><text class="mono" x="58" y="200" font-size="13.5" fill="#EAF0FF">CSS</text><text class="mono" x="90" y="200" font-size="13.5" fill="#8D99C2">12.5%</text>
+</g>
+<rect x=".5" y=".5" width="829" height="233" rx="20" fill="none" stroke="#2A3A70"/>
+</svg>
