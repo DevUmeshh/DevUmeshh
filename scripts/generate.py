@@ -253,14 +253,8 @@ def hero():
     # text column
     wipe = lambda i, y, w, hh, d: (f'<clipPath id="w{i}"><rect x="{PAD-8}" y="{y}" width="{w}" height="{hh}"><animate attributeName="width" values="0;0;{w}" keyTimes="0;{d/(d+1.1):.3f};1" '
                                    f'keySplines="0 0 1 1;.2 .8 .2 1" calcMode="spline" dur="{d+1.1:.2f}s" fill="freeze"/></rect></clipPath>')
-    phr = ["Cloud & DevOps engineer", "Full-stack developer", "AI & Data Science student"]
-    rot = ""
-    for i, ph in enumerate(phr):
-        s0, e0, f = i / 3, (i + 1) / 3, .035
-        kt = f"0;{s0:.3f};{s0+f:.3f};{e0-f:.3f};{e0:.3f};1"
-        rot += (f'<text class="s" x="{PAD+30}" y="408" font-size="24" font-weight="600" fill="{FG}" opacity="{1 if i == 0 else 0}">{esc(ph)}'
-                f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{kt}" dur="9s" repeatCount="indefinite"/>'
-                f'<animate attributeName="y" values="418;418;408;408;398;398" keyTimes="{kt}" dur="9s" repeatCount="indefinite"/></text>')
+    rot = (f'<text class="s" x="{PAD+30}" y="408" font-size="23" font-weight="650" fill="{FG}">Cloud Native Software Engineer'
+           f'<animate attributeName="opacity" values="0;0;1" keyTimes="0;.35;1" dur="1.6s" fill="freeze"/></text>')
     defs = (f'<filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>'
             + wipe(1, 186, 460, 100, .3) + wipe(2, 274, 460, 100, .55)
             + f'<linearGradient id="nm" gradientUnits="userSpaceOnUse" x1="{PAD}" y1="0" x2="{PAD+330}" y2="0" spreadMethod="reflect">'
@@ -275,7 +269,7 @@ def hero():
            f'<rect x="{W-PAD-148}" y="30" width="148" height="32" rx="16" fill="#ffffff" fill-opacity=".05" stroke="{EDGE}"/>'
            f'<circle cx="{W-PAD-128}" cy="46" r="4.5" fill="{GRN}"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>'
            f'<text class="s" x="{W-PAD-114}" y="51" font-size="13" font-weight="600" fill="{FG}">Open to work</text>')
-    text = (f'<text class="m" x="{PAD}" y="172" font-size="12.5" letter-spacing="2.4" fill="{MID}">AI &amp; DATA SCIENCE · JIT NASHIK · 2027</text>'
+    text = (f'<text class="m" x="{PAD}" y="172" font-size="12" letter-spacing="2" fill="{MID}">FINAL-YEAR ENGINEERING STUDENT · JIT NASHIK</text>'
             f'<g clip-path="url(#w1)"><text class="s" x="{PAD-4}" y="262" font-size="94" font-weight="800" letter-spacing="-4" fill="{FG}">Umesh</text></g>'
             f'<g clip-path="url(#w2)"><text class="s" x="{PAD-4}" y="350" font-size="94" font-weight="800" letter-spacing="-4" fill="url(#nm)">Jadhav</text></g>'
             f'<text class="m" x="{PAD}" y="406" font-size="20" fill="url(#au)">→</text>' + rot
