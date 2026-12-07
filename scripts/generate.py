@@ -174,14 +174,21 @@ def runner(w, h, rx, color, dur=9, seg=.09, begin=0):
             f'<animate attributeName="stroke-dashoffset" values="0;{-p:.1f}" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/></rect>')
 
 
-def frame(h, body, title, defs="", rx=22, color=LIME):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-label="{esc(title)}">
+G = 6   # transparent gutter on every side of every card -> canvas = 842/n for an n-column row, edges line up
+
+
+def frame(h, body, title, defs="", rx=22, color=LIME, w=W, bg=BG, rdur=9, rseg=.09, rbegin=0):
+    w = round(w, 3)
+    cw, ch = round(w + 2 * G, 3), h + 2 * G
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{cw}" height="{ch}" viewBox="0 0 {cw} {ch}" role="img" aria-label="{esc(title)}">
 <title>{esc(title)}</title>
-<defs><clipPath id="r"><rect width="{W}" height="{h}" rx="{rx}"/></clipPath>{DOTS}{defs}</defs>
+<defs><clipPath id="r"><rect width="{w}" height="{h}" rx="{rx}"/></clipPath>{DOTS}{defs}</defs>
 <style>{CSS}</style>
-<g clip-path="url(#r)"><rect width="{W}" height="{h}" fill="{BG}"/><rect width="{W}" height="{h}" fill="url(#dots)"/>{body}</g>
-<rect x=".5" y=".5" width="{W-1}" height="{h-1}" rx="{rx}" fill="none" stroke="{EDGE}"/>
-{runner(W, h, rx, color)}
+<g transform="translate({G} {G})">
+<g clip-path="url(#r)"><rect width="{w}" height="{h}" fill="{bg}"/><rect width="{w}" height="{h}" fill="url(#dots)"/>{body}</g>
+<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="{rx}" fill="none" stroke="{EDGE}"/>
+{runner(w, h, rx, color, rdur, rseg, rbegin)}
+</g>
 </svg>"""
 
 
@@ -190,12 +197,12 @@ def write(name, svg):
     print("wrote", name)
 
 
-def kicker(text, y=62, right=""):
-    r = (f'<text class="m" x="{W-PAD}" y="{y}" text-anchor="end" font-size="12" letter-spacing="1.6" fill="{DIM}">{esc(right)}</text>' if right else "")
-    cx, cy = PAD + 5, y - 4.5
-    return (f'<rect x="{PAD}" y="{y-9.5}" width="10" height="10" fill="{LIME}"><animateTransform attributeName="transform" type="rotate" '
+def kicker(text, y=62, right="", w=W, pad=PAD):
+    r = (f'<text class="m" x="{w-pad}" y="{y}" text-anchor="end" font-size="12" letter-spacing="1.6" fill="{DIM}">{esc(right)}</text>' if right else "")
+    cx, cy = pad + 5, y - 4.5
+    return (f'<rect x="{pad}" y="{y-9.5}" width="10" height="10" fill="{LIME}"><animateTransform attributeName="transform" type="rotate" '
             f'from="0 {cx} {cy}" to="360 {cx} {cy}" dur="6s" repeatCount="indefinite"/></rect>'
-            f'<text class="m" x="{PAD+22}" y="{y}" font-size="12.5" letter-spacing="2.4" fill="{MID}">{esc(text)}</text>{r}')
+            f'<text class="m" x="{pad+22}" y="{y}" font-size="12.5" letter-spacing="2.4" fill="{MID}">{esc(text)}</text>{r}')
 
 
 def pulse(cx, cy, r, color, dur=2):
@@ -258,8 +265,95 @@ def word_cells(word):
     return out
 
 
+# ───────────────────────── avatar (also used inside the hero) ─────────────────────────
+def avatar_parts(uid="av"):
+    K, SK, SK2 = "#0A0A08", "#FBD9A8", "#EFB071"
+    ORG2, LIME2 = "#D9441A", "#A4DA2B"
+    rc = lambda x, y, w, h, f, ex="": f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{f}" {ex}/>'
+    head = "".join([
+        rc(250, 177, 386, 58, K), rc(314, 152, 56, 30, K), rc(422, 146, 56, 36, K), rc(528, 152, 52, 30, K),
+        rc(282, 222, 324, 90, K), rc(288, 230, 312, 76, "#1A1612"), rc(292, 234, 42, 36, "#3A332B"),
+        rc(282, 300, 324, 184, K), rc(288, 305, 312, 172, SK), rc(555, 305, 45, 172, SK2),
+        rc(214, 284, 70, 30, K), rc(604, 284, 70, 30, K),
+        rc(196, 308, 88, 142, K), rc(208, 320, 62, 116, ORG), rc(208, 320, 22, 116, "#FF8A4C"),
+        rc(604, 308, 88, 142, K), rc(618, 320, 62, 116, ORG), rc(654, 320, 26, 116, ORG2),
+        rc(318, 370, 112, 56, K), rc(328, 380, 92, 36, "#FFFFFF"), rc(476, 370, 96, 56, K), rc(486, 380, 76, 36, "#FFFFFF"), rc(428, 394, 50, 10, K),
+        rc(428, 432, 34, 24, "#E8A87C"), rc(384, 458, 120, 12, "#C88150"),
+        rc(340, 390, 34, 22, K), rc(348, 398, 18, 6, "#FFFFFF"), rc(498, 390, 34, 22, K), rc(506, 398, 18, 6, "#FFFFFF"),
+    ])
+    lids = "".join(f'<rect x="{x}" y="380" width="{w}" height="36" fill="{K}" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.92;.94;.97;1" dur="4.8s" repeatCount="indefinite"/></rect>'
+                   for x, w in ((328, 92), (486, 76)))
+    body = "".join([rc(298, 478, 292, 172, K), rc(318, 498, 252, 148, "#16140F"), rc(318, 498, 252, 6, "#262A20"),
+                    rc(342, 522, 94, 12, LIME), rc(342, 626, 64, 12, LIME2, 'opacity=".7"')])
+    prompt = ("".join(rc(370 + dx, 546 + dy, 14, 14, ORG) for dx, dy in ((0, 0), (14, 14), (28, 28), (14, 42), (0, 56)))
+              + f'<rect x="422" y="622" width="66" height="18" fill="{ORG}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="0.8s" repeatCount="indefinite"/></rect>')
+
+    def arm(side):
+        if side == "L":
+            return (rc(172, 488, 132, 170, K) + rc(180, 496, 116, 154, LIME) + rc(250, 496, 46, 154, LIME2) + rc(118, 572, 104, 124, K) + rc(126, 580, 88, 108, LIME)
+                    + rc(176, 580, 38, 108, LIME2) + rc(152, 654, 66, 52, K) + rc(160, 662, 50, 38, SK))
+        return (rc(584, 488, 132, 170, K) + rc(592, 496, 116, 154, LIME) + rc(662, 496, 46, 154, LIME2) + rc(666, 572, 104, 124, K) + rc(674, 580, 88, 108, LIME)
+                + rc(724, 580, 38, 108, LIME2) + rc(670, 654, 66, 52, K) + rc(678, 662, 50, 38, SK))
+
+    tap = lambda side, b: (f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 0;0 0" keyTimes="0;.15;.3;1" dur=".8s" begin="{b}s" repeatCount="indefinite"/>{arm(side)}</g>')
+    laptop = rc(204, 642, 482, 52, K) + rc(212, 648, 466, 40, FG) + rc(212, 676, 466, 12, MID) + rc(376, 658, 138, 18, DIM)
+    waves = ""
+    for i, (cx, sg) in enumerate(((196, -1), (692, 1))):
+        for k in range(3):
+            waves += (f'<path d="M{cx+sg*16} 340 q{sg*26} 52 0 104" fill="none" stroke="{ORG}" stroke-width="7" stroke-linecap="round" opacity="0">'
+                      f'<animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.2;.6;1" dur="2.4s" begin="{k*.4+i*.2:.1f}s" repeatCount="indefinite"/>'
+                      f'<animateTransform attributeName="transform" type="translate" values="0 0;{sg*(18+k*8)} 0;{sg*(18+k*8)} 0" keyTimes="0;.6;1" dur="2.4s" begin="{k*.4+i*.2:.1f}s" repeatCount="indefinite"/></path>')
+    sparks = ""
+    for i, (x, y, c) in enumerate(((150, 230, LIME), (730, 250, ORG), (120, 520, ORG), (765, 470, LIME), (250, 120, LIME), (640, 110, ORG))):
+        sparks += (f'<path d="M{x} {y-12} v24 M{x-12} {y} h24" stroke="{c}" stroke-width="5" stroke-linecap="round" opacity="0">'
+                   f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.3;.6;1" dur="2.4s" begin="{i*.4:.1f}s" repeatCount="indefinite"/></path>')
+    per = 2 * math.pi * 402
+    defs = (f'<radialGradient id="{uid}g" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="{LIME}" stop-opacity=".30"/><stop offset=".6" stop-color="{LIME}" stop-opacity=".08"/><stop offset="1" stop-color="{LIME}" stop-opacity="0"/></radialGradient>'
+            f'<pattern id="{uid}d" width="28" height="28" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="4" height="4" fill="#fff" fill-opacity=".06"/></pattern>'
+            f'<clipPath id="{uid}c"><circle cx="440" cy="440" r="402"/></clipPath>')
+    art = (f'<circle cx="440" cy="440" r="402" fill="{BG}"/><g clip-path="url(#{uid}c)"><rect width="880" height="880" fill="url(#{uid}d)"/>'
+           f'<circle cx="440" cy="440" r="360" fill="url(#{uid}g)"><animate attributeName="opacity" values=".7;1;.7" dur="2.4s" repeatCount="indefinite"/></circle>{sparks}{waves}'
+           f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="2.4s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" keyTimes="0;.5;1"/>{head}{lids}</g>'
+           f'{body}{prompt}{tap("L", 0)}{tap("R", .4)}{laptop}</g>'
+           f'<circle cx="440" cy="440" r="402" fill="none" stroke="{LIME}" stroke-width="10"/>'
+           f'<circle cx="440" cy="440" r="402" fill="none" stroke="{ORG}" stroke-width="12" stroke-linecap="round" stroke-dasharray="{per*.12:.1f} {per*.88:.1f}"><animate attributeName="stroke-dashoffset" values="0;{-per:.1f}" dur="4.8s" repeatCount="indefinite"/></circle>')
+    return defs, art
+
+
+def avatar_asset():
+    defs, art = avatar_parts("av")
+    write("avatar.svg", f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="880" viewBox="0 0 880 880" role="img" aria-label="Umesh Jadhav pixel avatar"><title>Umesh Jadhav avatar</title><defs>{defs}</defs><rect width="880" height="880" fill="#000"/>{art}</svg>')
+
+
+# ───────────────────────── hero ─────────────────────────
+# 5x7 block lettering, drawn by hand so the name never depends on an installed font.
+FONT = {
+    "U": ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+    "M": ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+    "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+    "S": ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+    "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "J": ["00111", "00010", "00010", "00010", "00010", "10010", "01100"],
+    "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "D": ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
+    "V": ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+}
+
+
+def word_cells(word):
+    out, x = [], 0
+    for ch in word:
+        for r, row in enumerate(FONT[ch]):
+            for c, v in enumerate(row):
+                if v == "1":
+                    out.append((x + c, r))
+        x += 6
+    return out
+
+
 def hero():
-    H, P, S = 646, 20, 17
+    """Everything sits on one grid: 48px side margins, 20px cell pitch, rows justified to both margins."""
+    H, P, S, IN = 652, 20, 17, W - 2 * PAD          # IN = inner width (734)
     rnd = random.Random(11)
     lines = [("UMESH", 142), ("JADHAV", 302)]
     base = scan = glitch = ""
@@ -279,16 +373,22 @@ def hero():
                      f'<rect x="{-h+3}" y="{-h+3}" width="{S-6}" height="2.6" rx="1.3" fill="{BG}" fill-opacity=".3"/></g></g>')
             scan += (f'<rect x="{cx-h:.1f}" y="{cy-h:.1f}" width="{S}" height="{S}" rx="4" fill="{FG}"/>'
                      f'<rect x="{cx-h+3:.1f}" y="{cy-h+3:.1f}" width="{S-6}" height="2.6" rx="1.3" fill="{BG}" fill-opacity=".3"/>')
-    for cx, cy in rnd.sample(allc, 12):                      # "pods" that randomly restart
+    for cx, cy in rnd.sample(allc, 12):
         dur, b = rnd.uniform(4.5, 8), rnd.uniform(4, 9)
         glitch += (f'<rect x="{cx-S/2:.1f}" y="{cy-S/2:.1f}" width="{S}" height="{S}" rx="4" fill="{ORG}" opacity="0">'
                    f'<animate attributeName="opacity" values="0;0;1;0;1;0;0" keyTimes="0;.55;.58;.62;.66;.72;1" dur="{dur:.1f}s" begin="{b:.1f}s" repeatCount="indefinite"/></rect>')
 
-    defs = (f'<linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+    adefs, aart = avatar_parts("hv")
+    defs = (adefs + f'<linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
             f'<mask id="sm" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><rect x="-260" y="100" width="240" height="360" fill="url(#sg)" transform="skewX(-18)">'
             f'<animate attributeName="x" values="-260;{W+140};{W+140}" keyTimes="0;.5;1" dur="7s" begin="3.6s" repeatCount="indefinite"/></rect></mask>')
 
-    # top bar
+    # avatar: circle sits exactly in the empty block right of "UMESH" (top = name top, bottom = name bottom, right = margin)
+    ar = 69
+    acx, acy = W - PAD - ar, 142 + (6 * P + S) / 2
+    sc = ar / 402
+    avatar = (f'<g opacity="0"><set attributeName="opacity" to="1" begin="1.0s"/><g transform="translate({acx:.1f} {acy:.1f}) scale({sc:.5f}) translate(-440 -440)">{aart}</g></g>')
+
     bar = (f'<rect x="{PAD}" y="28" width="34" height="34" rx="9" fill="{LIME}"/>'
            f'<text class="s" x="{PAD+17}" y="51" text-anchor="middle" font-size="15" font-weight="900" fill="{BG}">UJ</text>'
            f'<text class="m" x="{PAD+48}" y="50" font-size="14" letter-spacing="1" fill="{FG}">@DevUmeshh</text>'
@@ -296,64 +396,57 @@ def hero():
            + pulse(W - PAD - 146, 45, 4.5, LIME) +
            f'<text class="m" x="{W-PAD-130}" y="50" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="{LIME}">OPEN TO WORK</text>')
 
-    # terminal line
     term = (f'<text class="m" x="{PAD}" y="116" font-size="14" fill="{LIME}">$</text>'
             + typed(PAD + 18, 116, "systemctl status umesh", 14, .25, .05, MID, cw=8.4)
             + f'<g opacity="0">{pulse(W-PAD-160, 111, 3.5, LIME, 2.4)}'
               f'<text class="m" x="{W-PAD}" y="116" text-anchor="end" font-size="12.5" letter-spacing="1.2" fill="{LIME}">active (running)</text>'
               f'<set attributeName="opacity" to="1" begin="1.7s"/></g>')
 
-    # orbit instrument in the empty corner next to "UMESH"
-    ox, oy = 716, 208
-    orb = f'<g opacity="0"><set attributeName="opacity" to="1" begin="1.2s"/>'
-    for r, col, dur, rev in ((64, LIME, 9, 1), (44, ORG, 6, -1), (25, FG, 3.6, 1)):
-        orb += (f'<circle cx="{ox}" cy="{oy}" r="{r}" fill="none" stroke="{DIM}" stroke-opacity=".55" stroke-dasharray="2 6"/>'
-                f'<g><animateTransform attributeName="transform" type="rotate" from="0 {ox} {oy}" to="{360*rev} {ox} {oy}" dur="{dur}s" repeatCount="indefinite"/>'
-                f'<rect x="{ox+r-4}" y="{oy-4}" width="8" height="8" rx="2" fill="{col}"/></g>')
-    orb += (f'<rect x="{ox-7}" y="{oy-7}" width="14" height="14" rx="3" fill="{LIME}"><animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/></rect>'
-            f'<text class="m" x="{ox}" y="{oy+92}" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="{DIM}">CLOUD NATIVE</text></g>')
+    # role: highlighter block + words, justified to both margins
+    hl, gap = 292, 16
+    rx0 = PAD + hl + gap
+    role = (f'<rect x="{PAD}" y="466" width="{hl}" height="58" rx="7" fill="{LIME}">' + reveal("width", hl, 2.5, .6) + '</rect>'
+            f'<text class="s" x="{PAD+14}" y="509" font-size="40" font-weight="900" letter-spacing="-.5" textLength="{hl-28}" lengthAdjust="spacingAndGlyphs" fill="{BG}" opacity="0">Cloud Native' + fade_in(2.9, .3) + '</text>'
+            f'<text class="s" x="{rx0}" y="509" font-size="40" font-weight="900" letter-spacing="-.5" textLength="{W-PAD-rx0}" lengthAdjust="spacingAndGlyphs" fill="{FG}" opacity="0">Software Engineer' + fade_in(3.1, .5) +
+            f'<animate attributeName="x" values="{rx0+18};{rx0}" dur=".5s" begin="3.1s" fill="freeze"/></text>')
 
-    # role: highlighter block + words
-    role = (f'<rect x="{PAD}" y="466" width="284" height="54" rx="6" fill="{LIME}">' + reveal("width", 284, 2.5, .6) + '</rect>'
-            f'<text class="s" x="{PAD+14}" y="503" font-size="36" font-weight="900" letter-spacing="-.5" textLength="256" lengthAdjust="spacingAndGlyphs" fill="{BG}" opacity="0">Cloud Native' + fade_in(2.9, .3) + '</text>'
-            f'<text class="s" x="{PAD+302}" y="503" font-size="36" font-weight="900" letter-spacing="-.5" textLength="368" lengthAdjust="spacingAndGlyphs" fill="{FG}" opacity="0">Software Engineer' + fade_in(3.1, .5) +
-            f'<animate attributeName="x" values="{PAD+320};{PAD+302}" dur=".5s" begin="3.1s" fill="freeze"/></text>')
-
-    # stack tokens that light up one by one
+    # stack tokens: equal gaps, flush with both margins
     toks = ["AWS", "LINUX", "CI/CD", "TERRAFORM", "DOCKER", "PYTHON", "REACT", "C++"]
+    ws = [len(t) * 8.6 for t in toks]
+    gp = (IN - sum(ws)) / (len(toks) - 1)
     x, tk = PAD, ""
-    for i, t in enumerate(toks):
-        w = len(t) * 8.6
+    for i, (t, w) in enumerate(zip(toks, ws)):
         a = i * .11 + .02
-        tk += (f'<text class="m" x="{x:.1f}" y="560" font-size="12.5" letter-spacing="1.2" textLength="{w:.1f}" lengthAdjust="spacing" fill="{DIM}">{esc(t)}'
+        tk += (f'<text class="m" x="{x:.1f}" y="566" font-size="12.5" letter-spacing="1.2" textLength="{w:.1f}" lengthAdjust="spacing" fill="{DIM}">{esc(t)}'
                f'<animate attributeName="fill" values="{DIM};{DIM};{LIME};{DIM};{DIM}" keyTimes="0;{a:.3f};{a+.04:.3f};{a+.11:.3f};1" dur="6s" begin="3.5s" repeatCount="indefinite"/></text>')
-        x += w + 20
+        x += w
         if i < len(toks) - 1:
-            tk += f'<text class="m" x="{x-14:.1f}" y="560" font-size="12.5" fill="{EDGE}">/</text>'
+            tk += f'<text class="m" x="{x+gp/2:.1f}" y="566" text-anchor="middle" font-size="12.5" fill="{EDGE}">/</text>'
+            x += gp
 
-    # heartbeat
-    pts, x0 = [f"M{PAD} 604"], PAD
-    for gap in (110, 130, 90, 120):
-        pts.append(f"H{x0+gap}")
-        x0 += gap
+    # heartbeat: four evenly spaced beats, symmetric margins
+    bw = 64
+    g4 = (IN - 4 * bw) / 5
+    pts, x0 = [f"M{PAD} 610"], PAD
+    for _ in range(4):
+        pts.append(f"h{g4:.2f}")
         pts.append("l8 -7 l8 7 l6 0 l8 -30 l12 50 l8 -26 l8 6 l6 0")
-        x0 += 64
-    pts.append(f"H{W-PAD}")
+    pts.append(f"h{g4:.2f}")
     hb = " ".join(pts)
     beat = (f'<path d="{hb}" fill="none" stroke="{EDGE}" stroke-width="2" stroke-linejoin="round"/>'
             f'<path d="{hb}" pathLength="1000" fill="none" stroke="{LIME}" stroke-opacity=".28" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="90 910"><animate attributeName="stroke-dashoffset" values="90;-1000" dur="3.4s" repeatCount="indefinite"/></path>'
             f'<path d="{hb}" pathLength="1000" fill="none" stroke="{LIME}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="90 910"><animate attributeName="stroke-dashoffset" values="90;-1000" dur="3.4s" repeatCount="indefinite"/></path>'
-            f'<text class="m" x="{PAD}" y="632" font-size="10.5" letter-spacing="2" fill="{DIM}">ALL SYSTEMS NOMINAL</text>'
-            f'<text class="m" x="{W-PAD}" y="632" text-anchor="end" font-size="10.5" letter-spacing="2" fill="{DIM}">NASHIK · IN · OPEN TO WORK</text>')
+            f'<text class="m" x="{PAD}" y="638" font-size="10.5" letter-spacing="2" fill="{DIM}">ALL SYSTEMS NOMINAL</text>'
+            f'<text class="m" x="{W-PAD}" y="638" text-anchor="end" font-size="10.5" letter-spacing="2" fill="{DIM}">NASHIK · IN · OPEN TO WORK</text>')
 
-    scanline = (f'<rect x="0" y="0" width="{W}" height="2" fill="{LIME}" opacity=".07"><animate attributeName="y" values="-4;{H};{H}" keyTimes="0;.7;1" dur="8s" repeatCount="indefinite"/></rect>')
-    body = (scanline + bar + term + orb + base + f'<g mask="url(#sm)">{scan}</g>' + glitch + role + tk + beat)
+    scanline = f'<rect x="0" y="0" width="{W}" height="2" fill="{LIME}" opacity=".07"><animate attributeName="y" values="-4;{H};{H}" keyTimes="0;.7;1" dur="8s" repeatCount="indefinite"/></rect>'
+    body = scanline + bar + term + avatar + base + f'<g mask="url(#sm)">{scan}</g>' + glitch + role + tk + beat
     write("hero.svg", frame(H, body, "Umesh Jadhav, Cloud Native Software Engineer", defs))
 
 
 # ───────────────────────── stack: crossing caution tapes ─────────────────────────
 def stack():
-    H, cx, cy = 232, W / 2, 120
+    H, cx, cy = 220, W / 2, 130
     A = ["AWS", "EC2", "S3", "IAM", "CLOUDFRONT", "API GATEWAY", "LAMBDA", "DYNAMODB", "BEDROCK", "TERRAFORM", "DOCKER", "LINUX", "GIT", "CI/CD"]
     B = ["C++", "PYTHON", "JAVASCRIPT", "REACT", "NODE.JS", "MYSQL", "MONGODB", "TAILWIND", "HTML5", "CSS3"]
     defs = '<filter id="sh" x="-5%" y="-40%" width="110%" height="190%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#000" flood-opacity=".55"/></filter>'
@@ -417,7 +510,7 @@ def projects():
             cx += w + 8
         if tag:
             body += pulse(W - PAD - 54, y + 34, 4, col) + f'<text class="m" x="{W-PAD}" y="{y+38}" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1.8" fill="{col}">{tag}</text>'
-        ax, ay = W - PAD - 34, y + 88
+        ax, ay = W - PAD - 30, y + 88
         body += (f'<g><animateTransform attributeName="transform" type="translate" values="0 0;5 -5;0 0" dur="2.2s" begin="{i*.4:.1f}s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1" keyTimes="0;.5;1"/>'
                  f'<path d="M{ax} {ay} L{ax+30} {ay-30} M{ax+8} {ay-30} H{ax+30} V{ay-8}" fill="none" stroke="{col}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>')
     y = top + 3 * rh
@@ -483,6 +576,9 @@ def week_sums(days):
     return sums
 
 
+HW, HP = 409, 40        # half-width card and its inner padding (two of them + 12px gap = 830)
+
+
 def activity(days, lc):
     days = days[-365:]
     total = sum(c for _, c in days)
@@ -491,34 +587,36 @@ def activity(days, lc):
         run = run + 1 if c > 0 else 0
         longest = max(longest, run)
     active = sum(1 for _, c in days if c > 0)
-    stats = [(total, "COMMITS · 12 MONTHS"), (longest, "BEST STREAK · DAYS"), (active, "ACTIVE DAYS")]
-    stats.append((lc["solved"].get("All", 0), "LEETCODE SOLVED") if lc else (max(week_sums(days)), "BUSIEST WEEK"))
-    body = kicker("ACTIVITY · LAST 12 MONTHS", 62, f"SYNCED {SYNC}")
-    colw = (W - 2 * PAD) / 4
+    stats = [(total, "COMMITS · 12 MONTHS"), (longest, "BEST STREAK · DAYS"), (active, "ACTIVE DAYS"),
+             (lc["solved"].get("All", 0), "LEETCODE SOLVED") if lc else (max(week_sums(days)), "BUSIEST WEEK")]
+    H = 372
+    body = kicker("ACTIVITY", 62, f"SYNCED {NOW.strftime('%d %b').upper()}", HW, HP)
+    colw = (HW - 2 * HP) / 2
     for i, (v, lab) in enumerate(stats):
-        body += (f'<text class="s" x="{PAD + i*colw:.1f}" y="152" font-size="60" font-weight="900" letter-spacing="-2.5" fill="{LIME if i == 0 else FG}">{v}</text>'
-                 f'<text class="m" x="{PAD + i*colw:.1f}" y="178" font-size="11.5" letter-spacing="1.5" fill="{DIM}">{lab}</text>')
+        x, y = HP + (i % 2) * colw, 130 + (i // 2) * 78
+        body += (f'<text class="s" x="{x:.1f}" y="{y}" font-size="48" font-weight="900" letter-spacing="-2" fill="{LIME if i == 0 else FG}">{v}</text>'
+                 f'<text class="m" x="{x:.1f}" y="{y+22}" font-size="10.5" letter-spacing="1.3" fill="{DIM}">{lab}</text>')
     weeks = week_sums(days)
     mx = max(weeks) or 1
     pk = weeks.index(mx)
-    step = (W - 2 * PAD) / len(weeks)
-    bw, base = step - 4.2, 338
+    step = (HW - 2 * HP) / len(weeks)
+    bw, base = step - 2.2, 326
     dim_bars = bright = ""
     for i, v in enumerate(weeks):
-        h = 7 + 112 * (v / mx) ** .7 if v else 4
-        x = PAD + i * step
+        h = 5 + 76 * (v / mx) ** .7 if v else 3
+        x = HP + i * step
         g = grow(.15 + i * .03, h, base)
         c = ORG if i == pk else LIME
-        dim_bars += f'<rect x="{x:.1f}" y="{base-h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="3" fill="{c if v else "#1D2018"}" fill-opacity="{.34 if v else 1}">{g}</rect>'
+        dim_bars += f'<rect x="{x:.1f}" y="{base-h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="1.6" fill="{c if v else "#1D2018"}" fill-opacity="{.34 if v else 1}">{g}</rect>'
         if v:
-            bright += f'<rect x="{x:.1f}" y="{base-h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="3" fill="{c}">{g}</rect>'
+            bright += f'<rect x="{x:.1f}" y="{base-h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="1.6" fill="{c}">{g}</rect>'
     defs = (f'<linearGradient id="fd" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
-            f'<mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="400"><rect y="0" width="240" height="400" fill="url(#fd)">'
-            f'<animate attributeName="x" values="-240;{W};{W}" keyTimes="0;.8;1" dur="5.5s" begin="2.4s" repeatCount="indefinite"/></rect></mask>')
+            f'<mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="{HW}" height="{H}"><rect y="0" width="150" height="{H}" fill="url(#fd)">'
+            f'<animate attributeName="x" values="-150;{HW};{HW}" keyTimes="0;.8;1" dur="5.5s" begin="2.4s" repeatCount="indefinite"/></rect></mask>')
     body += dim_bars + f'<g mask="url(#mk)">{bright}</g>'
-    body += (f'<text class="m" x="{PAD}" y="366" font-size="11" letter-spacing="1.4" fill="{DIM}">12 MONTHS AGO</text>'
-             f'<text class="m" x="{W-PAD}" y="366" text-anchor="end" font-size="11" letter-spacing="1.4" fill="{DIM}">TODAY</text>')
-    write("activity.svg", frame(398, body, f"{total} contributions in the last 12 months", defs))
+    body += (f'<text class="m" x="{HP}" y="352" font-size="10.5" letter-spacing="1.4" fill="{DIM}">12 MONTHS AGO</text>'
+             f'<text class="m" x="{HW-HP}" y="352" text-anchor="end" font-size="10.5" letter-spacing="1.4" fill="{DIM}">TODAY</text>')
+    write("activity.svg", frame(H, body, f"{total} contributions in the last 12 months", defs, w=HW))
 
 
 # ───────────────────────── the loop ─────────────────────────
@@ -564,7 +662,7 @@ def devops_loop():
 
 
 # ───────────────────────── socials ─────────────────────────
-TW, TH = 264, 150
+TW, TH = (W - 24) / 3, 150      # third-width tile: 3 tiles + 2 x 12px gaps = 830
 
 
 def hexpts(cx, cy, r, rot=30):
@@ -667,43 +765,24 @@ def art_email(c):
     return s
 
 
-def tile(slug, idx, name, handle, art, color, runcol, href_note=""):
-    defs = f'<clipPath id="r"><rect width="{TW}" height="{TH}" rx="18"/></clipPath>{DOTS}'
-    hw = min(len(handle) * 6.9, 218)
-    arrow = (f'<circle cx="238" cy="104" r="13" fill="none" stroke="{EDGE}" stroke-width="1.4"/>'
+def tile(slug, idx, name, handle, art, color, runcol):
+    tw = round(TW, 3)
+    hw = min(len(handle) * 6.9, tw - 44)
+    ax = tw - 26
+    arrow = (f'<circle cx="{ax:.1f}" cy="104" r="13" fill="none" stroke="{EDGE}" stroke-width="1.4"/>'
              f'<g><animateTransform attributeName="transform" type="translate" values="0 0;2.5 -2.5;0 0" dur="1.8s" begin="{idx*.25:.2f}s" repeatCount="indefinite"/>'
-             f'<path d="M233 109 L243 99 M236 99 H243 V106" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>')
-    sheen = (f'<rect x="-60" y="0" width="40" height="{TH}" fill="{FG}" opacity=".05" transform="skewX(-18)"><animate attributeName="x" values="-60;{TW+80};{TW+80}" keyTimes="0;.35;1" dur="6s" begin="{idx*.8:.1f}s" repeatCount="indefinite"/></rect>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{TW}" height="{TH}" viewBox="0 0 {TW} {TH}" role="img" aria-label="{esc(name)}: {esc(handle)}">
-<title>{esc(name)}: {esc(handle)}</title>
-<defs>{defs}</defs><style>{CSS}</style>
-<g clip-path="url(#r)"><rect width="{TW}" height="{TH}" fill="{SURF}"/><rect width="{TW}" height="{TH}" fill="url(#dots)"/>
-<text class="m" x="22" y="32" font-size="11" letter-spacing="2" fill="{DIM}">0{idx}</text>
-<rect x="22" y="40" width="14" height="2" fill="{color}"><animate attributeName="width" values="14;30;14" dur="3s" repeatCount="indefinite"/></rect>
-{art}
-<text class="s" x="22" y="110" font-size="25" font-weight="900" letter-spacing="-.6" fill="{FG}">{esc(name)}</text>
-<text class="m" x="22" y="132" font-size="11.5" textLength="{hw:.1f}" lengthAdjust="spacing" fill="{MID}">{esc(handle)}</text>
-{arrow}{sheen}</g>
-<rect x=".5" y=".5" width="{TW-1}" height="{TH-1}" rx="18" fill="none" stroke="{EDGE}"/>
-{runner(TW, TH, 18, runcol, 7, .16, idx * .9)}
-</svg>"""
-
-
-def socials_head():
-    H = 150
-    body = kicker("FIND ME", 56, "6 CHANNELS · 1 INBOX")
-    body += (f'<text class="s" x="{PAD-2}" y="124" font-size="68" font-weight="900" letter-spacing="-3" fill="{FG}">Let\'s build</text>'
-             f'<rect x="{PAD+392}" y="76" width="30" height="48" rx="3" fill="{ORG}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect>')
-    for i in range(3):
-        y = 84 + i * 15
-        body += (f'<path d="M{W-PAD-30} {y} l12 10 l12 -10" fill="none" stroke="{LIME}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".15">'
-                 f'<animate attributeName="opacity" values=".15;1;.15;.15" keyTimes="0;.2;.45;1" dur="1.5s" begin="{i*.22:.2f}s" repeatCount="indefinite"/></path>')
-    body += f'<text class="m" x="{W-PAD-44}" y="108" text-anchor="end" font-size="11.5" letter-spacing="1.6" fill="{DIM}">PICK ONE</text>'
-    write("socials-head.svg", frame(H, body, "Find me online: LinkedIn, LeetCode, HackerRank, GitHub, portfolio, email", color=ORG))
+             f'<path d="M{ax-5:.1f} 109 L{ax+5:.1f} 99 M{ax-2:.1f} 99 H{ax+5:.1f} V106" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    sheen = (f'<rect x="-60" y="0" width="40" height="{TH}" fill="{FG}" opacity=".05" transform="skewX(-18)"><animate attributeName="x" values="-60;{tw+80:.0f};{tw+80:.0f}" keyTimes="0;.35;1" dur="6s" begin="{idx*.8:.1f}s" repeatCount="indefinite"/></rect>')
+    body = (f'<text class="m" x="22" y="32" font-size="11" letter-spacing="2" fill="{DIM}">0{idx}</text>'
+            f'<rect x="22" y="40" width="14" height="2" fill="{color}"><animate attributeName="width" values="14;30;14" dur="3s" repeatCount="indefinite"/></rect>'
+            f'<g transform="translate({tw-264:.3f} 0)">{art}</g>'
+            f'<text class="s" x="22" y="110" font-size="25" font-weight="900" letter-spacing="-.6" fill="{FG}">{esc(name)}</text>'
+            f'<text class="m" x="22" y="132" font-size="11.5" textLength="{hw:.1f}" lengthAdjust="spacing" fill="{MID}">{esc(handle)}</text>'
+            f'{arrow}{sheen}')
+    write(f"social-{slug}.svg", frame(TH, body, f"{name}: {handle}", rx=18, color=runcol, w=tw, bg=SURF, rdur=7, rseg=.16, rbegin=idx * .9))
 
 
 def socials(cache):
-    socials_head()
     lc = cache.get("leetcode") or {}
     solved = (lc.get("solved") or {}).get("All")
     lc_handle = f"DevUmeshh · {solved} solved" if solved else "DevUmeshh"
@@ -712,19 +791,51 @@ def socials(cache):
     spec = [("linkedin", "LinkedIn", "in/umeshjadhav09", art_linkedin(LIME), LIME, ORG),
             ("leetcode", "LeetCode", lc_handle, art_leetcode(ORG), ORG, LIME),
             ("hackerrank", "HackerRank", "umeshjadhav09", art_hackerrank(LIME), LIME, ORG),
-            ("github", "GitHub", gh_handle, art_github(LIME, cache.get("calendar")), LIME, ORG),
+            ("github", "GitHub", gh_handle, art_github(LIME, cal), LIME, ORG),
             ("portfolio", "Portfolio", "umeshportfolio-theta.vercel.app", art_portfolio(ORG), ORG, LIME),
             ("email", "Email", "umeshrajput24196@gmail.com", art_email(LIME), LIME, ORG)]
     for i, (slug, name, handle, art, col, rc) in enumerate(spec, 1):
-        write(f"social-{slug}.svg", tile(slug, i, name, handle, art, col, rc))
+        tile(slug, i, name, handle, art, col, rc)
+
+
+# ───────────────────────── link buttons (4 across, quarter width) ─────────────────────────
+def buttons():
+    bw, bh = (W - 36) / 4, 68
+    spec = [("jalrakshya-live", "JALRAKSHYA", "Live demo", True), ("jalrakshya-code", "JALRAKSHYA", "Source code", False),
+            ("rcagen-case", "RCAGEN", "Case study", False), ("iac-code", "IAC SENTINEL", "Source code", False)]
+    for i, (slug, proj, label, primary) in enumerate(spec):
+        col = ORG if i % 2 else LIME
+        fg, sub, bg = (BG, BG, LIME) if primary else (FG, DIM, SURF)
+        ax = bw - 30
+        body = (f'<text class="m" x="18" y="28" font-size="10" letter-spacing="1.8" fill="{sub}" fill-opacity="{.7 if primary else 1}">{proj}</text>'
+                f'<text class="s" x="18" y="51" font-size="19" font-weight="900" letter-spacing="-.4" fill="{fg}">{label}</text>'
+                f'<circle cx="{ax:.1f}" cy="34" r="14" fill="none" stroke="{BG if primary else EDGE}" stroke-width="1.5"/>'
+                f'<g><animateTransform attributeName="transform" type="translate" values="0 0;2.5 -2.5;0 0" dur="1.8s" begin="{i*.3:.1f}s" repeatCount="indefinite"/>'
+                f'<path d="M{ax-5:.1f} 39 L{ax+5:.1f} 29 M{ax-2:.1f} 29 H{ax+5:.1f} V36" fill="none" stroke="{BG if primary else col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>'
+                f'<rect x="-50" y="0" width="30" height="{bh}" fill="{"#fff" if primary else FG}" opacity="{.28 if primary else .05}" transform="skewX(-18)"><animate attributeName="x" values="-50;{bw+60:.0f};{bw+60:.0f}" keyTimes="0;.35;1" dur="5s" begin="{i*.7:.1f}s" repeatCount="indefinite"/></rect>')
+        write(f"btn-{slug}.svg", frame(bh, body, f"{proj.title()}: {label}", rx=16, color=(BG if primary else col), w=bw, bg=bg, rdur=6, rseg=.2, rbegin=i * .8))
+
+
+# ───────────────────────── footer ─────────────────────────
+def footer():
+    H = 68
+    t = "Clean code, curious mind, and always building."
+    tw = 372
+    body = (f'<text class="s" x="{PAD}" y="41" font-size="17" font-weight="800" font-style="italic" letter-spacing="-.2" textLength="{tw}" lengthAdjust="spacingAndGlyphs" fill="{FG}">{esc(t)}</text>'
+            f'<rect x="{PAD+tw+8}" y="26" width="10" height="19" fill="{LIME}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect>'
+            f'<text class="m" x="{W-PAD}" y="40" text-anchor="end" font-size="10.5" letter-spacing="1.8" fill="{DIM}">REFRESHED DAILY · {NOW.strftime("%d %b %Y").upper()}</text>')
+    write("footer.svg", frame(H, body, "Clean code, curious mind, and always building.", rx=18, color=ORG, rdur=7))
 
 
 if __name__ == "__main__":
+    avatar_asset()
     hero()
+    socials(cache)
     stack()
     projects()
+    buttons()
     journey()
     devops_loop()
     if cache.get("calendar"):
         activity(cache["calendar"], cache.get("leetcode"))
-    socials(cache)
+    footer()

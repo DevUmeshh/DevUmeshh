@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210.5" height="80" viewBox="0 0 210.5 80" role="img" aria-label="Rcagen: Case study">
+<title>Rcagen: Case study</title>
+<defs><clipPath id="r"><rect width="198.5" height="68" rx="16"/></clipPath><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#fff" fill-opacity=".055"/></pattern></defs>
+<style>.s{font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif} .m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}</style>
+<g transform="translate(6 6)">
+<g clip-path="url(#r)"><rect width="198.5" height="68" fill="#141611"/><rect width="198.5" height="68" fill="url(#dots)"/><text class="m" x="18" y="28" font-size="10" letter-spacing="1.8" fill="#6C705F" fill-opacity="1">RCAGEN</text><text class="s" x="18" y="51" font-size="19" font-weight="900" letter-spacing="-.4" fill="#F2EFE4">Case study</text><circle cx="168.5" cy="34" r="14" fill="none" stroke="#262A20" stroke-width="1.5"/><g><animateTransform attributeName="transform" type="translate" values="0 0;2.5 -2.5;0 0" dur="1.8s" begin="0.6s" repeatCount="indefinite"/><path d="M163.5 39 L173.5 29 M166.5 29 H173.5 V36" fill="none" stroke="#C6FF3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="-50" y="0" width="30" height="68" fill="#F2EFE4" opacity="0.05" transform="skewX(-18)"><animate attributeName="x" values="-50;258;258" keyTimes="0;.35;1" dur="5s" begin="1.4s" repeatCount="indefinite"/></rect></g>
+<rect x=".5" y=".5" width="197.5" height="67" rx="16" fill="none" stroke="#262A20"/>
+<rect x=".5" y=".5" width="197.5" height="67" rx="16" fill="none" stroke="#C6FF3D" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="100.3 401.2"><animate attributeName="stroke-dashoffset" values="0;-501.5" dur="6s" begin="1.6s" repeatCount="indefinite"/></rect>
+</g>
+</svg>
