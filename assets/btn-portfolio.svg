@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="44" viewBox="0 0 128 44" role="img" aria-label="Portfolio">
-<style>.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}</style>
-<rect x=".5" y=".5" width="127" height="43" rx="12" fill="#0B1330" stroke="#2A3A70"/>
-<circle cx="22" cy="22" r="11.5" fill="#FFB74D" fill-opacity=".14" stroke="#FFB74D" stroke-opacity=".6"/>
-<text class="m" x="22" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFB74D">↗</text>
-<text class="m" x="42" y="27" font-size="13" fill="#EAF0FF">Portfolio</text>
-</svg>

@@ -7,5 +7,5 @@
 4. Repo → **Actions → refresh-profile → Run workflow**. This fills the LeetCode card and
    upgrades the languages card to "bytes of code". After that it refreshes every day at 07:00 IST.
 
-Everything else (heatmap, activity, languages) already contains your real GitHub data.
+Everything else (sparkline and commit stats) already contains your real GitHub data.
 Edit text/colours only in `scripts/generate.py`, then push; the workflow redraws all cards.
