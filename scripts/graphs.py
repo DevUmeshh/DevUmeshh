@@ -5,7 +5,7 @@ from theme import *
 
 USER = "DevUmeshh"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "cards" / "graphs.svg"
-SKIP = {"Jupyter Notebook"}  # notebook outputs inflate byte counts
+SKIP = {"HTML", "CSS", "Jupyter Notebook"}  # markup and notebook bytes drown out real code
 
 QUERY = """query($u:String!){user(login:$u){
  contributionsCollection{contributionCalendar{weeks{contributionDays{contributionCount}}}}
@@ -37,7 +37,7 @@ def build(weeks, langs):
          '.dot{animation:p 1.6s ease-in-out infinite}@keyframes p{50%{opacity:.25}}</style>',
          f'<defs><linearGradient id="f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{LIME}" stop-opacity=".35"/>'
          f'<stop offset="1" stop-color="{LIME}" stop-opacity="0"/></linearGradient></defs>',
-         pixel("PULSE", 40, 36, 4, CREAM), pixel("LANGUAGES", 660, 36, 4, CREAM),
+         text("WEEKLY PULSE", 40, 48, 16, CREAM, MONO, 700), text("CODE LANGUAGES", 660, 48, 16, CREAM, MONO, 700),
          f'<path d="M620 36V284" stroke="{LINE}" stroke-width="2"/>']
 
     # pulse: smooth weekly line
@@ -76,7 +76,7 @@ def build(weeks, langs):
         y = 124 + i * 30
         b.append(f'<rect x="824" y="{y-11}" width="11" height="11" fill="{col}"/>')
         b.append(text(name, 844, y, 14, CREAM, MONO))
-        b.append(text(f"{pct:.0f}%", 964, y, 14, MUTED, MONO, extra='text-anchor="end"'))
+        b.append(text("<1%" if pct < 1 else f"{pct:.0f}%", 964, y, 14, MUTED, MONO, extra='text-anchor="end"'))
     OUT.write_text(card(1000, 310, "".join(b), f"Weekly activity and top languages of {USER}"))
 
 if __name__ == "__main__":
