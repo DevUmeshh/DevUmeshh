@@ -1,11 +1,19 @@
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg"><img align="top" src="assets/light/hero.svg" width="100%" alt="Umesh Jadhav, Cloud Native Software Engineer. Open to work."/></picture>
-<a href="https://www.linkedin.com/in/umeshjadhav09/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/link-linkedin.svg"><img align="top" src="assets/light/link-linkedin.svg" width="33.3%" alt="LinkedIn: in/umeshjadhav09"/></picture></a><a href="https://leetcode.com/u/DevUmeshh/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/link-leetcode.svg"><img align="top" src="assets/light/link-leetcode.svg" width="33.3%" alt="LeetCode: DevUmeshh"/></picture></a><a href="https://www.hackerrank.com/profile/umeshjadhav09"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/link-hackerrank.svg"><img align="top" src="assets/light/link-hackerrank.svg" width="33.3%" alt="HackerRank: umeshjadhav09"/></picture></a>
-<a href="https://github.com/DevUmeshh"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/link-github.svg"><img align="top" src="assets/light/link-github.svg" width="33.3%" alt="GitHub: DevUmeshh"/></picture></a><a href="https://umeshportfolio-theta.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/link-portfolio.svg"><img align="top" src="assets/light/link-portfolio.svg" width="33.3%" alt="Portfolio: umeshportfolio-theta.vercel.app"/></picture></a><a href="mailto:umeshrajput24196@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/link-email.svg"><img align="top" src="assets/light/link-email.svg" width="33.3%" alt="Email: umeshrajput24196@gmail.com"/></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/toolbox.svg"><img align="top" src="assets/light/toolbox.svg" width="100%" alt="Toolbox by layer: languages, frontend, backend and data, cloud, DevOps and tools"/></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/work-jalrakshya.svg"><img align="top" src="assets/light/work-jalrakshya.svg" width="33.3%" alt="JalRakshya: groundwater monitoring and decision support platform"/></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/work-rcagen.svg"><img align="top" src="assets/light/work-rcagen.svg" width="33.3%" alt="RCAgen: root-cause analysis for AWS failures, powered by Amazon Bedrock"/></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/work-iacsentinel.svg"><img align="top" src="assets/light/work-iacsentinel.svg" width="33.3%" alt="IaC Sentinel: AI-assisted Terraform drift detection"/></picture>
-<a href="https://jal-rakshya.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/btn-jalrakshya-live.svg"><img align="top" src="assets/light/btn-jalrakshya-live.svg" width="16.65%" alt="JalRakshya live demo"/></picture></a><a href="https://github.com/DevUmeshh/jal-rakshya"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/btn-jalrakshya-code.svg"><img align="top" src="assets/light/btn-jalrakshya-code.svg" width="16.65%" alt="JalRakshya source code"/></picture></a><a href="https://umeshportfolio-theta.vercel.app/#work"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/btn-rcagen-case.svg"><img align="top" src="assets/light/btn-rcagen-case.svg" width="33.3%" alt="RCAgen case study"/></picture></a><a href="https://github.com/DevUmeshh/IaC-Sentinal"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/btn-iac-code.svg"><img align="top" src="assets/light/btn-iac-code.svg" width="33.3%" alt="IaC Sentinel source code"/></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/experience.svg"><img align="top" src="assets/light/experience.svg" width="100%" alt="Experience: AWS DevOps Engineer, DevOps Intern, RCAgen and JalRakshya, open to work"/></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.svg"><img align="top" src="assets/light/activity.svg" width="100%" alt="GitHub activity, last 12 months"/></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/footer.svg"><img align="top" src="assets/light/footer.svg" width="100%" alt="Clean code, curious mind, and always building."/></picture>
+
+<a href="https://umeshportfolio-theta.vercel.app/"><img src="./cards/hero.svg" width="100%" alt="hero" /></a>
+<a href="https://github.com/DevUmeshh"><img src="./cards/graphs.svg" width="100%" alt="Weekly activity and top languages" /></a>
+
+<br/><br/>
+
+<img src="./cards/h-projects.svg" width="100%" alt="Projects" />
+<a href="https://jal-rakshya.vercel.app/"><img src="./cards/p-jalrakshya.svg" width="32%" alt="p-jalrakshya" /></a> <a href="https://d13vudewq89jn7.cloudfront.net/"><img src="./cards/p-rcagen.svg" width="32%" alt="p-rcagen" /></a> <a href="https://github.com/DevUmeshh/IaC-Sentinal"><img src="./cards/p-iac.svg" width="32%" alt="p-iac" /></a>
+
+
+<br/>
+
+<a href="https://umeshportfolio-theta.vercel.app/"><img src="./cards/b-portfolio.svg" height="36" alt="portfolio" /></a>
+<a href="https://www.linkedin.com/in/umeshjadhav09/"><img src="./cards/b-linkedin.svg" height="36" alt="linkedin" /></a>
+<a href="mailto:umeshrajput24196@gmail.com"><img src="./cards/b-email.svg" height="36" alt="email" /></a>
+<a href="https://leetcode.com/u/DevUmeshh/"><img src="./cards/b-leetcode.svg" height="36" alt="leetcode" /></a>
+
 </div>
