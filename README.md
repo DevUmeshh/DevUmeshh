@@ -5,9 +5,8 @@
 <a href="https://github.com/DevUmeshh"><img src="./cards/graphs.svg" width="100%" alt="Weekly activity and top languages" /></a>
 
 <img src="./cards/s-projects.svg" width="100%" alt="Projects" />
+<a href="https://iac-sentinal.vercel.app/"><img src="./cards/p-iac.svg" width="100%" alt="IaC Sentinel: final year project, Terraform drift remediation, live demo" /></a>
 <a href="https://jal-rakshya.vercel.app/"><img src="./cards/p-jalrakshya.svg" width="100%" alt="JalRakshya: groundwater decision support, live demo" /></a>
-<a href="https://d13vudewq89jn7.cloudfront.net/"><img src="./cards/p-rcagen.svg" width="100%" alt="RCAgen: root-cause analysis on AWS, live demo" /></a>
-<a href="https://github.com/DevUmeshh/IaC-Sentinal"><img src="./cards/p-iac.svg" width="100%" alt="IaC Sentinel: Terraform drift remediation, source code" /></a>
 
 <img src="./cards/s-connect.svg" width="100%" alt="Connect" />
 <a href="https://umeshportfolio-theta.vercel.app/"><img src="./cards/b-portfolio.svg" width="24%" alt="portfolio" /></a>
