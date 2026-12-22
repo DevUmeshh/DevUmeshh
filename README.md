@@ -11,7 +11,7 @@
 <img src="./cards/s-connect.svg" width="100%" alt="Connect" />
 <a href="https://umeshportfolio-theta.vercel.app/"><img src="./cards/b-portfolio.svg" width="24%" alt="portfolio" /></a>
 <a href="https://www.linkedin.com/in/umeshjadhav09/"><img src="./cards/b-linkedin.svg" width="24%" alt="linkedin" /></a>
-<a href="mailto:umeshrajput24196@gmail.com"><img src="./cards/b-email.svg" width="24%" alt="email" /></a>
+<a href="https://www.hackerrank.com/profile/umeshjadhav09"><img src="./cards/b-hackerrank.svg" width="24%" alt="HackerRank" /></a>
 <a href="https://leetcode.com/u/DevUmeshh/"><img src="./cards/b-leetcode.svg" width="24%" alt="leetcode" /></a>
 
 </div>
